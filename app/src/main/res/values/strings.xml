@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Feira Fácil</string>
+    <string name="webview_content_description">Interface principal do aplicativo Feira Fácil</string>
+    <string name="error_save_failed">Não foi possível salvar</string>
+    <string name="share_file_chooser_title">Compartilhar arquivo do Feira Fácil</string>
+    <string name="file_picker_chooser_title">Selecionar arquivo</string>
+</resources>

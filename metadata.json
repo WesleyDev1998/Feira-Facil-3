@@ -1,0 +1,6 @@
+{
+  "name": "Feira Fácil",
+  "description": "Gestão offline de feira livre: controle de saída, sobras, vendas, gastos, fechamento financeiro, ranking e cardápio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

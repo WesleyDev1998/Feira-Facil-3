@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cesta/sacola de feira e folha vibrante centralizadas na zona segura de 66dp -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M54,24 C45,24 38,31 38,40 L31,40 C28.8,40 27,41.8 27,44 L31,76 C31.5,80.5 35.3,84 39.8,84 L68.2,84 C72.7,84 76.5,80.5 77,76 L81,44 C81,41.8 79.2,40 77,40 L70,40 C70,31 63,24 54,24 Z M54,30 C59.5,30 64,34.5 64,40 L44,40 C44,34.5 48.5,30 54,30 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M54,48 C63,48 68,55 68,63 C68,70 61,75 54,75 C47,75 40,70 40,63 C40,55 45,48 54,48 Z" />
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M54,51 C61,51 64,57 64,63 C64,68 59,72 54,72 C54,64 54,57 54,51 Z" />
+</vector>

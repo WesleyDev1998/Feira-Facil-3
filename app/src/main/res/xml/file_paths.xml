@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="exported_cache" path="exports/" />
+    <files-path name="exported_files" path="exports/" />
+    <external-files-path name="external_downloads" path="Download/" />
+</paths>

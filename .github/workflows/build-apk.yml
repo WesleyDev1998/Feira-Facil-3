@@ -1,0 +1,72 @@
+name: Build Feira Fácil Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-apk:
+    name: Gerar APK Android (Feira Fácil)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependências Node.js e sincronizar web assets
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          node --test tests/feira-facil.test.mjs
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Garantir keystore de debug e permissões do Gradle
+        run: |
+          chmod +x ./gradlew
+          if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          elif [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Executar testes unitários e Robolectric
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Compilar APK Debug instalável
+        run: ./gradlew :app:assembleDebug
+
+      - name: Publicar APK como artefato do GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: feira-facil-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
