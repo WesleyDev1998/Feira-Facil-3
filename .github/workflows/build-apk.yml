@@ -31,14 +31,19 @@ jobs:
           npm run build
           node --test tests/feira-facil.test.mjs
 
-      - name: Configurar JDK 17
+      - name: Configurar JDK 17 e 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: |
+            17
+            21
+          cache: 'gradle'
 
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 platforms;android-36.1 build-tools;36.0.0'
 
       - name: Garantir keystore de debug e permissões do Gradle
         run: |

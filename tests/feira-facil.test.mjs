@@ -148,3 +148,19 @@ test('native-bridge.js handles exitApp, back-button forwarding, native save succ
     'Quando saveBase64File retorna false, FeiraNative.saveFile deve rejeitar com "Não foi possível salvar"'
   );
 });
+
+test('GitHub Actions workflow overrides setup-android packages without obsolete tools package', () => {
+  const workflowPath = path.join(rootDir, '.github/workflows/build-apk.yml');
+  assert.ok(fs.existsSync(workflowPath), '.github/workflows/build-apk.yml deve existir');
+  const yml = fs.readFileSync(workflowPath, 'utf8');
+
+  assert.ok(yml.includes('uses: android-actions/setup-android@v3'), 'Deve usar setup-android@v3');
+  const pkgMatch = yml.match(/packages:\s*['"]([^'"]+)['"]/);
+  assert.ok(pkgMatch, 'Deve especificar explicitamente o parâmetro packages em setup-android');
+  const pkgTokens = pkgMatch[1].trim().split(/\s+/);
+  assert.ok(!pkgTokens.includes('tools'), 'Não deve solicitar o pacote obsoleto "tools"');
+  assert.ok(pkgTokens.includes('platform-tools'), 'Deve incluir platform-tools');
+  assert.ok(pkgTokens.includes('platforms;android-36.1'), 'Deve incluir platforms;android-36.1');
+  assert.ok(pkgTokens.includes('build-tools;36.0.0'), 'Deve incluir build-tools;36.0.0');
+});
+
