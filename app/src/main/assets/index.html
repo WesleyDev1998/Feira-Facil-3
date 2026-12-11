@@ -1078,6 +1078,50 @@
       padding: 7px;
     }
 
+    .qty-chips {
+      flex-basis: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 2px 2px 4px;
+    }
+
+    .qty-chips-label {
+      margin-right: auto;
+      padding-left: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .chip-btn {
+      min-width: 64px;
+      height: 42px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    .chip-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    body.theme-light .chip-btn.active {
+      color: #ffffff;
+    }
+
     .photo-picker {
       width: 48px;
       height: 48px;
@@ -1141,124 +1185,422 @@
     }
 
     /* ==========================================================================
-       10. ABA 5: CARDÁPIO
+       10. ABA 5: CARDÁPIO — CATÁLOGO DE MARCA (toldo de feira + etiquetas de preço)
+       A folha tem paleta própria (não muda com o tema) para ficar igual na tela e no PNG.
        ========================================================================== */
-    .menu-sheet {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 10px;
+    .menu-toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
       margin-bottom: 10px;
     }
 
-    .menu-header {
-      text-align: center;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+    .menu-toolbar .seg-control {
+      flex: 1;
+      margin-bottom: 0;
     }
 
-    .menu-logo {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
-      object-fit: cover;
-      margin: 0 auto 8px;
-      border: 2px solid var(--green);
-      display: block;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .menu-card-grid {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .menu-card-grid .pic {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: var(--bg-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .menu-card-grid .pic img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .menu-card-grid .meta {
-      padding: 7px;
-      text-align: center;
-    }
-
-    .menu-card-grid .m-name {
-      font-size: 12.5px;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-
-    .menu-card-grid .m-price {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--green);
-    }
-
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .menu-card-list {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 9px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .menu-card-list .pic {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: var(--bg-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    .menu-toolbar .btn {
       flex-shrink: 0;
     }
 
-    .menu-card-list .pic img {
+    .menu-toolbar.editing .seg-control {
+      display: none;
+    }
+
+    .menu-toolbar.editing .btn {
+      flex: 1;
+    }
+
+    .catalog-sheet {
+      --paper: #fbfcf6;
+      --ink: #17301f;
+      --leaf: #1b6b3a;
+      --leaf-soft: #dfead7;
+      --sun: #ffc933;
+      --muted: #566a5c;
+      --line: #c9d6c4;
+      --cg-display: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif-condensed, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .awning-wrap {
+      filter: drop-shadow(0 3px 2px rgba(23, 48, 31, 0.25));
+    }
+
+    .awning {
+      position: relative;
+      height: 52px;
+      background: repeating-linear-gradient(90deg, var(--leaf) 0 28px, #f4f8ec 28px 56px);
+    }
+
+    .awning::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, var(--leaf) 0 28px, #f4f8ec 28px 56px);
+      -webkit-mask: radial-gradient(circle 14px at 50% 0, #000 96%, transparent 100%) 0 0 / 28px 14px repeat-x;
+      mask: radial-gradient(circle 14px at 50% 0, #000 96%, transparent 100%) 0 0 / 28px 14px repeat-x;
+    }
+
+    .cg-brand {
+      text-align: center;
+      padding: 34px 18px 6px;
+    }
+
+    .cg-logo {
+      display: block;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(23, 48, 31, 0.25);
+      background: var(--leaf-soft);
+    }
+
+    .cg-logo-emoji {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .cg-title {
+      font-family: var(--cg-display);
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .cg-sub {
+      max-width: 30ch;
+      margin: 6px auto 0;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .cg-sub:empty {
+      display: none;
+    }
+
+    .cg-body {
+      padding: 20px 14px 10px;
+    }
+
+    .cg-empty {
+      padding: 26px 10px;
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .cg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px 14px;
+      align-items: start;
+    }
+
+    .cg-media {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .cg-photo {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--leaf-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cg-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .menu-card-list .m-name {
-      flex: 1;
-      font-size: 14px;
+    .cg-photo .ph {
+      font-size: 40px;
+      opacity: 0.6;
+    }
+
+    .price-wrap {
+      position: absolute;
+      left: 8px;
+      bottom: -17px;
+      transform: rotate(-2deg);
+      transform-origin: left center;
+      filter: drop-shadow(0 2px 2px rgba(23, 48, 31, 0.3));
+    }
+
+    .price-tag {
+      position: relative;
+      display: inline-block;
+      padding: 7px 12px 7px 24px;
+      background: var(--sun);
+      color: var(--ink);
+      font-family: var(--cg-display);
       font-weight: 800;
+      font-size: 17px;
+      line-height: 1.1;
+      white-space: nowrap;
+      clip-path: polygon(15px 0, 100% 0, 100% 100%, 15px 100%, 0 50%);
     }
 
-    .menu-card-list .m-price {
+    .price-tag::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: inset 0 1px 1px rgba(23, 48, 31, 0.45);
+    }
+
+    .cg-name {
+      margin: 0 0 4px;
+      font-family: var(--cg-display);
+      font-weight: 800;
+      font-size: 19px;
+      line-height: 1.12;
+      word-break: break-word;
+    }
+
+    .cg-desc {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--muted);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .cg-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cg-li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 2px dotted var(--line);
+    }
+
+    .cg-li:last-child {
+      border-bottom: none;
+    }
+
+    .cg-li .cg-photo {
+      width: 74px;
+      height: 74px;
+      aspect-ratio: auto;
+      flex-shrink: 0;
+      border-radius: 14px;
+    }
+
+    .cg-li .cg-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cg-li .price-wrap {
+      position: static;
+      flex-shrink: 0;
+    }
+
+    /* Modo edição do catálogo */
+    .ce-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ce-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px 12px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .ce-row.is-hidden {
+      background: #f1f4ea;
+    }
+
+    .ce-row.is-hidden .ce-photo,
+    .ce-row.is-hidden .ce-fields {
+      opacity: 0.6;
+    }
+
+    .ce-photo {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--leaf-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ce-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ce-emoji {
+      font-size: 34px;
+      opacity: 0.6;
+    }
+
+    .ce-cam {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      padding: 2px 5px;
+      border-radius: 8px;
+      background: rgba(23, 48, 31, 0.82);
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .ce-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ce-input,
+    .ce-price {
+      height: 44px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .ce-input {
+      width: 100%;
+      padding: 0 10px;
+      font-family: var(--cg-display);
+      font-weight: 800;
+      font-size: 18px;
+      outline: none;
+    }
+
+    .ce-price {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .ce-price input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--cg-display);
+      font-weight: 800;
+      font-size: 18px;
+      text-align: right;
+      outline: none;
+    }
+
+    .ce-input:focus,
+    .ce-price:focus-within {
+      border-color: var(--leaf);
+    }
+
+    .ce-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 6px;
+    }
+
+    .ce-btn {
+      flex: 0 0 48px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .ce-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .ce-btn.ce-toggle {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .ce-btn.ce-del {
+      color: #b42318;
+      border-color: #f0b9b3;
+      background: #fff4f2;
+    }
+
+    .ce-add {
+      width: 100%;
+      min-height: 56px;
+      margin-top: 14px;
+      border: 2px dashed var(--leaf);
+      border-radius: 16px;
+      background: transparent;
+      color: var(--leaf);
       font-size: 15px;
-      font-weight: 900;
-      color: var(--green);
-      white-space: nowrap;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .ce-note {
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: center;
     }
 
     /* ==========================================================================
@@ -1420,6 +1762,38 @@
       padding: 0;
     }
 
+    .cat-row {
+      position: relative;
+      scroll-margin-top: 130px;
+      scroll-margin-bottom: 100px;
+    }
+
+    .moved-flash {
+      position: relative;
+      z-index: 3;
+      animation: movedFlash 0.95s ease-out;
+    }
+
+    @keyframes movedFlash {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+      30% { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 3px #22c55e; }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .photo-desc {
+      min-height: 74px;
+      padding: 7px 9px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .tab-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
     .cat-row input[type="checkbox"] {
       width: 22px;
       height: 22px;
@@ -1433,6 +1807,15 @@
 
     .cat-row .btn {
       min-width: 44px;
+    }
+
+    .cat-row .row-between {
+      flex-wrap: wrap;
+      row-gap: 4px;
+    }
+
+    .cat-row .price-inline {
+      flex-shrink: 0;
     }
 
     .toast.warn {
@@ -1583,7 +1966,7 @@
       <section class="tab-pane" id="tab-catalogo">
         <div class="seg-control cols-4">
           <button class="seg-btn active-blue" data-cat-sub="produtos">Produtos</button>
-          <button class="seg-btn" data-cat-sub="fotos">📷 Fotos</button>
+          <button class="seg-btn" data-cat-sub="fotos">📷 Fotos e Descrição</button>
           <button class="seg-btn" data-cat-sub="banca">Banca & Backup</button>
           <button class="seg-btn" data-cat-sub="whatsapp">Msg WhatsApp</button>
         </div>
@@ -1604,6 +1987,14 @@
             </div>
           </div>
 
+          <div class="switch-row">
+            <span>Permitir mudar a ordem também na aba Feira<br/><small style="font-weight:600;color:var(--text-muted);">Desligado: a ordem só muda aqui no Catálogo</small></span>
+            <label class="switch">
+              <input type="checkbox" id="toggleFeiraReorder" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
           <div class="row-between" style="margin: 10px 2px 6px;">
             <span style="font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Catálogo (Arraste ☰ ou use ↑ ↓)</span>
             <span style="font-size:12px;color:var(--text-muted);font-weight:700;" id="catCountLabel">0 itens</span>
@@ -1617,8 +2008,9 @@
           <div class="card">
             <div class="row-between" style="flex-wrap:wrap;">
               <div>
-                <div style="font-size:13.5px;font-weight:800;">📷 Gerenciar Fotos dos Itens</div>
+                <div style="font-size:13.5px;font-weight:800;">📷 Fotos e Descrição dos Itens</div>
                 <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;" id="photosCountLabel">0 de 0 itens com foto</div>
+                <div class="tab-hint">A foto aparece na Feira e no Cardápio. A descrição (o que vem no item) aparece só no Cardápio — sem descrição, o item mostra apenas foto, nome e preço.</div>
               </div>
               <button class="btn btn-red-soft btn-sm" id="btnClearAllPhotos">🗑️ Limpar todas</button>
             </div>
@@ -1717,18 +2109,23 @@
 
       <!-- ==================== ABA 5: CARDÁPIO ==================== -->
       <section class="tab-pane" id="tab-cardapio">
-        <div class="seg-control">
-          <button class="seg-btn active" id="btnMenuGrid">Grade (2 colunas)</button>
-          <button class="seg-btn" id="btnMenuList">Lista Compacta</button>
+        <div class="menu-toolbar" id="menuToolbar">
+          <div class="seg-control">
+            <button class="seg-btn active" id="btnMenuGrid">Grade</button>
+            <button class="seg-btn" id="btnMenuList">Lista</button>
+          </div>
+          <button class="btn btn-soft" id="btnMenuEdit">✏️ Editar</button>
         </div>
 
-        <div class="menu-sheet">
-          <div class="menu-header">
-            <img id="menuLogoImg" class="menu-logo" style="display:none;" alt="Logo" />
-            <div style="font-size:19px;font-weight:900;" id="menuTitle">Feira Fácil</div>
-            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;" id="menuSub"></div>
+        <div class="catalog-sheet" id="catalogSheet">
+          <div class="awning-wrap"><div class="awning"></div></div>
+          <div class="cg-brand">
+            <img id="menuLogoImg" class="cg-logo" style="display:none;" alt="Logo" />
+            <div class="cg-logo cg-logo-emoji" id="menuLogoEmoji">🥬</div>
+            <div class="cg-title" id="menuTitle">Feira Fácil</div>
+            <div class="cg-sub" id="menuSub"></div>
           </div>
-          <div id="menuItemsWrap"></div>
+          <div class="cg-body" id="menuItemsWrap"></div>
         </div>
 
         <button class="btn btn-green btn-block" id="btnExportMenuPng">🖼️ Salvar Imagem do Cardápio (PNG)</button>
@@ -1919,7 +2316,7 @@
       /* ========================================================================
          3. ARMAZENAMENTO OFFLINE (INDEXEDDB + RESERVA LOCALSTORAGE + VALIDAÇÃO)
          ======================================================================== */
-      const SCHEMA_VERSION = 2;
+      const SCHEMA_VERSION = 3;
       const DB_NAME = 'FeiraFacilDB';
       const DB_STORE = 'state';
       const DB_KEY_LEGACY = 'app_data_v1';       // formato antigo (estado completo com fotos)
@@ -2017,6 +2414,35 @@
         return s || null;
       }
 
+      // v3: novos nomes, preços e ordem dos itens pré-definidos. Só mexe no que o usuário nunca alterou.
+      function migrateDefaultsV3(catalogo, historico) {
+        const novos = new Map(DEFAULT_CATALOG.map((p) => [p.id, p]));
+        catalogo.forEach((p) => {
+          const old = LEGACY_DEFAULTS[p.id];
+          const novo = novos.get(p.id);
+          if (!old || !novo) return;
+          const renomeia = p.nome === old[0];
+          const repreca = Math.abs(p.precoPadrao - old[1]) < 0.001;
+          if (renomeia) p.nome = novo.nome;
+          if (repreca) p.precoPadrao = novo.precoPadrao;
+          Object.keys(historico).forEach((d) => {
+            (historico[d].itens || []).forEach((it) => {
+              if (it.id !== p.id) return;
+              if (renomeia && it.nome === old[0]) it.nome = novo.nome;
+              if (repreca && it.foi === 0 && Math.abs(it.preco - old[1]) < 0.001) it.preco = novo.precoPadrao;
+            });
+          });
+        });
+        // Ordem: só reordena se o catálogo ainda começa exatamente na ordem original
+        const ids = catalogo.map((p) => p.id);
+        if (LEGACY_DEFAULT_ORDER.every((id, i) => ids[i] === id)) {
+          const byId = new Map(catalogo.map((p) => [p.id, p]));
+          const resto = catalogo.slice(LEGACY_DEFAULT_ORDER.length);
+          const ordenados = DEFAULT_CATALOG.map((d) => byId.get(d.id)).filter(Boolean);
+          catalogo.splice(0, catalogo.length, ...ordenados, ...resto);
+        }
+      }
+
       function sanitizeState(raw) {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
         if (!Array.isArray(raw.catalogo)) return null;
@@ -2030,6 +2456,10 @@
         Object.keys(DEFAULT_TEMPLATES).forEach((k) => {
           templates[k] = typeof rt[k] === 'string' ? rt[k].slice(0, 4000) : DEFAULT_TEMPLATES[k];
         });
+        // Remove a linha "Vendido − Gastos" que existiu por pouco tempo no modelo detalhado padrão
+        if (templates.detailedGeneral === STALE_DETAILED_WITH_SUM_LINE) {
+          templates.detailedGeneral = DEFAULT_TEMPLATES.detailedGeneral;
+        }
         // Migração v1 -> v2: o modelo curto antigo não mostrava a troca de preço
         if (fromVersion < 2 && templates.shortGeneral === LEGACY_SHORT_GENERAL) {
           templates.shortGeneral = DEFAULT_TEMPLATES.shortGeneral;
@@ -2046,6 +2476,7 @@
             id,
             nome: cleanStr(p.nome, 80).trim() || 'Item',
             precoPadrao: parseMoney(p.precoPadrao),
+            descricao: cleanStr(p.descricao, 300).trim(),
             foto: cleanImg(p.foto),
             ativoNoCardapio: p.ativoNoCardapio !== false
           });
@@ -2098,6 +2529,8 @@
           historico[d] = rec;
         });
 
+        if (fromVersion < 3) migrateDefaultsV3(catalogo, historico);
+
         return {
           schemaVersion: SCHEMA_VERSION,
           config: {
@@ -2107,6 +2540,7 @@
             tema: rc.tema === 'light' ? 'light' : 'dark',
             menuLayout: rc.menuLayout === 'list' ? 'list' : 'grid',
             hideZeroResumo: rc.hideZeroResumo !== false,
+            reordenarNaFeira: rc.reordenarNaFeira === true,
             templates
           },
           catalogo,
@@ -2142,9 +2576,9 @@
         cands.sort((a, b) => b.savedAt - a.savedAt);
         for (const c of cands) {
           const clean = sanitizeState(c.data);
-          if (clean) return { state: clean, src: c.src };
+          if (clean) return { state: clean, src: c.src, migrated: (Number(c.data.schemaVersion) || 1) < SCHEMA_VERSION };
         }
-        return { state: null, src: cands.length > 0 ? 'corrupt' : 'none' };
+        return { state: null, src: cands.length > 0 ? 'corrupt' : 'none', migrated: false };
       }
 
       /* ---------- Escrita ---------- */
@@ -2223,20 +2657,34 @@
          4. ESTADO INICIAL, 14 ITENS PRÉ-CADASTRADOS E MODELOS DE WHATSAPP
          ======================================================================== */
       const DEFAULT_CATALOG = [
-        { id: 'kit_sopa', nome: 'Kit Sopa', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_salada', nome: 'Kit Salada', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_abobora', nome: 'Kit Abóbora', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_vagem_pura', nome: 'Kit Vagem Pura', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_vagem_mist', nome: 'Kit Vagem Misturada', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
-        { id: 'cenoura_rod', nome: 'Cenoura em Rodelas', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
-        { id: 'cenoura_pic', nome: 'Cenoura Picada', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
-        { id: 'couve_mant', nome: 'Couve Manteiga', precoPadrao: 5.00, foto: null, ativoNoCardapio: true },
-        { id: 'couve_verde', nome: 'Couve Verde', precoPadrao: 5.00, foto: null, ativoNoCardapio: true },
-        { id: 'couve_peq', nome: 'Couve Pequena', precoPadrao: 4.00, foto: null, ativoNoCardapio: true },
-        { id: 'repolho', nome: 'Repolho', precoPadrao: 6.00, foto: null, ativoNoCardapio: true },
-        { id: 'salada_gde', nome: 'Salada Grande', precoPadrao: 15.00, foto: null, ativoNoCardapio: true },
-        { id: 'sopa_gde', nome: 'Sopa Grande', precoPadrao: 15.00, foto: null, ativoNoCardapio: true },
-        { id: 'abobora_gde', nome: 'Abóbora Grande', precoPadrao: 15.00, foto: null, ativoNoCardapio: true }
+        { id: 'sopa_gde', nome: 'Sopa G', precoPadrao: 12.00, foto: null, ativoNoCardapio: true },
+        { id: 'salada_gde', nome: 'Salada G', precoPadrao: 12.00, foto: null, ativoNoCardapio: true },
+        { id: 'abobora_gde', nome: 'Abóbora G', precoPadrao: 14.00, foto: null, ativoNoCardapio: true },
+        { id: 'kit_sopa', nome: 'Sopa P', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
+        { id: 'kit_salada', nome: 'Salada P', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
+        { id: 'kit_abobora', nome: 'Abóbora P', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
+        { id: 'kit_vagem_pura', nome: 'Vagem P', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
+        { id: 'kit_vagem_mist', nome: 'Vagem M', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
+        { id: 'cenoura_rod', nome: 'Cenoura R', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
+        { id: 'cenoura_pic', nome: 'Cenoura P', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
+        { id: 'couve_mant', nome: 'Couve M', precoPadrao: 5.00, foto: null, ativoNoCardapio: true },
+        { id: 'couve_verde', nome: 'Couve V', precoPadrao: 5.00, foto: null, ativoNoCardapio: true },
+        { id: 'couve_peq', nome: 'Couve P', precoPadrao: 3.00, foto: null, ativoNoCardapio: true },
+        { id: 'repolho', nome: 'Repolho', precoPadrao: 3.00, foto: null, ativoNoCardapio: true }
+      ];
+
+      // Nomes/preços/ordem padrão das versões 1 e 2 (usados só para migrar quem nunca os alterou)
+      const LEGACY_DEFAULTS = {
+        kit_sopa: ['Kit Sopa', 10], kit_salada: ['Kit Salada', 10], kit_abobora: ['Kit Abóbora', 10],
+        kit_vagem_pura: ['Kit Vagem Pura', 10], kit_vagem_mist: ['Kit Vagem Misturada', 10],
+        cenoura_rod: ['Cenoura em Rodelas', 8], cenoura_pic: ['Cenoura Picada', 8],
+        couve_mant: ['Couve Manteiga', 5], couve_verde: ['Couve Verde', 5], couve_peq: ['Couve Pequena', 4],
+        repolho: ['Repolho', 6], salada_gde: ['Salada Grande', 15], sopa_gde: ['Sopa Grande', 15],
+        abobora_gde: ['Abóbora Grande', 15]
+      };
+      const LEGACY_DEFAULT_ORDER = [
+        'kit_sopa', 'kit_salada', 'kit_abobora', 'kit_vagem_pura', 'kit_vagem_mist', 'cenoura_rod',
+        'cenoura_pic', 'couve_mant', 'couve_verde', 'couve_peq', 'repolho', 'salada_gde', 'sopa_gde', 'abobora_gde'
       ];
 
       const DEFAULT_TEMPLATES = {
@@ -2278,6 +2726,26 @@ _{banca}_
         foiItem: `{qtd2} {nome}`,
         sobrouItem: `{qtd2} {nome}`
       };
+
+      // Modelo detalhado que teve a linha "Vendido − Gastos" por pouco tempo (limpa quem não o personalizou)
+      const STALE_DETAILED_WITH_SUM_LINE =
+`*FECHAMENTO DETALHADO - {data}*
+_{banca}_
+{obs}
+
+*TABELA DE ITENS:*
+{itens}
+
+{gastos}
+
+*RESUMO FINANCEIRO:*
+📦 Levado (Inicial): {total_levado}
+🧊 Sobrou: {total_sobrou}
+{total_perdas}
+💰 Vendido (Bruto): {total_vendido}
+💸 Gastos: {total_gastos}
+✅ *Líquido em Caixa: {liquido}*
+🧮 *Vendido − Gastos: {vendido_menos_gastos}*`;
 
       // Modelo curto da versão 1 (usado só para migrar quem nunca o personalizou)
       const LEGACY_SHORT_GENERAL =
@@ -2321,6 +2789,7 @@ Sobrou
           tema: 'dark',
           menuLayout: 'grid',
           hideZeroResumo: true,
+          reordenarNaFeira: false,
           templates: { ...DEFAULT_TEMPLATES }
         },
         catalogo: JSON.parse(JSON.stringify(DEFAULT_CATALOG)),
@@ -2755,6 +3224,7 @@ Sobrou
 
       function switchTab(tabName) {
         currentTab = tabName;
+        if (tabName !== 'cardapio') menuEditMode = false;
         document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
         const pane = $(`tab-${tabName}`);
         if (pane) pane.classList.add('active');
@@ -2966,6 +3436,13 @@ Sobrou
               c.perda > 0 ? `<span class="mini-badge amber">Perda:${c.perda}</span>` : ''
             ].join('');
 
+            const chipsHtml = isEditing
+              ? `<div class="qty-chips">
+                  <span class="qty-chips-label">Sugestão:</span>
+                  ${[5, 10, 15].map((n) => `<button type="button" class="chip-btn ${draftVal === n ? 'active' : ''}" data-chip="${it.id}" data-val="${n}">${n}</button>`).join('')}
+                </div>`
+              : '';
+
             const controlsHtml = isEditing
               ? `
                 <button class="step-btn" data-step="${it.id}" data-field="foi" data-delta="-1" aria-label="Diminuir">−</button>
@@ -2980,7 +3457,7 @@ Sobrou
 
             return `
               <div class="compact-row ${c.foi > 0 ? 'active-item' : ''}" data-item-id="${it.id}">
-                <div class="drag-handle" title="Arraste para mudar a ordem" role="button" aria-label="Arrastar para reordenar">☰</div>
+                ${appData.config.reordenarNaFeira ? `<div class="drag-handle" title="Arraste para mudar a ordem" role="button" aria-label="Arrastar para reordenar">☰</div>` : ''}
                 <div class="c-left" data-open-item="${it.id}">
                   <div class="c-avatar">${photo ? `<img src="${photo}" alt="" />` : '🥗'}</div>
                   <div class="c-info">
@@ -2995,6 +3472,7 @@ Sobrou
                   ${controlsHtml}
                   <button class="gear-btn ${hasExtras || c.perda > 0 ? 'has-extra' : ''}" data-open-item="${it.id}" title="Editar preço, outro preço ou perda" aria-label="Preço e perda">⚙️</button>
                 </div>
+                ${chipsHtml}
               </div>
             `;
           }).join('');
@@ -3167,6 +3645,13 @@ Sobrou
         return n;
       }
 
+      // Destaca a sugestão (5/10/15) que for igual ao valor que está no campo
+      function syncChips(id, val) {
+        $('feiraList').querySelectorAll(`[data-chip="${id}"]`).forEach((b) => {
+          b.classList.toggle('active', parseInt(b.dataset.val, 10) === val);
+        });
+      }
+
       $('feiraList').addEventListener('click', (e) => {
         const unlockBtn = e.target.closest('[data-unlock-qty]');
         if (unlockBtn) {
@@ -3198,6 +3683,17 @@ Sobrou
           return;
         }
 
+        const chipBtn = e.target.closest('[data-chip]');
+        if (chipBtn) {
+          const id = chipBtn.dataset.chip;
+          const n = parseInt(chipBtn.dataset.val, 10) || 0;
+          draftQtys.set(id, n);
+          const inpChip = $('feiraList').querySelector(`[data-draft-num="${id}"]`);
+          if (inpChip) inpChip.value = n;
+          syncChips(id, n);
+          return;
+        }
+
         const stepBtn = e.target.closest('[data-step]');
         if (stepBtn) {
           const id = stepBtn.dataset.step;
@@ -3208,6 +3704,7 @@ Sobrou
           draftQtys.set(id, nextVal);
           const inp = $('feiraList').querySelector(`[data-draft-num="${id}"]`);
           if (inp) inp.value = nextVal;
+          syncChips(id, nextVal);
           return;
         }
 
@@ -3226,6 +3723,7 @@ Sobrou
           if (String(clamped) !== e.target.value && e.target.value !== '') {
             e.target.value = clamped;
           }
+          syncChips(id, clamped);
         }
       });
 
@@ -4184,6 +4682,7 @@ Sobrou
             </div>
             <div class="photo-card-body">
               <div class="photo-card-name">${escapeHtml(p.nome)}</div>
+              <textarea class="textarea photo-desc" rows="3" maxlength="300" data-cat-desc="${p.id}" aria-label="Descrição de ${escapeHtml(p.nome)}" placeholder="O que vem neste item? (aparece no Cardápio)">${escapeHtml(p.descricao || '')}</textarea>
               <div class="photo-card-actions">
                 <button class="btn btn-blue btn-sm btn-block" data-photo-change="${p.id}">
                   ${p.foto ? '📷 Trocar Foto' : '📷 Adicionar Foto'}
@@ -4235,6 +4734,7 @@ Sobrou
           ? `<img src="${appData.config.logo}" alt="Logo" />`
           : '🥬';
         $('catCountLabel').textContent = `${appData.catalogo.length} itens`;
+        $('toggleFeiraReorder').checked = appData.config.reordenarNaFeira === true;
 
         $('catList').innerHTML = appData.catalogo.map((p, idx) => `
           <div class="cat-row" data-item-id="${p.id}">
@@ -4268,6 +4768,211 @@ Sobrou
         if (catalogoSubTab === 'whatsapp') renderWhatsAppConfig();
       }
 
+      $('toggleFeiraReorder').addEventListener('change', (e) => {
+        appData.config.reordenarNaFeira = e.target.checked;
+        persist();
+        renderFeira();
+        showToast(e.target.checked ? 'Ordem liberada também na aba Feira.' : 'Ordem só pode ser mudada no Catálogo.');
+      });
+
+      let reorderBusy = false;
+
+      function captureRects(selector) {
+        const m = new Map();
+        document.querySelectorAll(selector).forEach((el) => {
+          m.set(el.dataset.itemId, el.getBoundingClientRect().top);
+        });
+        return m;
+      }
+
+      // Anima (técnica FLIP) cada linha da posição antiga até a nova e destaca a linha que foi movida
+      function animateReorder(selector, before, movedId) {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let movedEl = null;
+        document.querySelectorAll(selector).forEach((el) => {
+          const id = el.dataset.itemId;
+          const old = before.get(id);
+          if (old != null && !reduce) {
+            const delta = old - el.getBoundingClientRect().top;
+            if (Math.abs(delta) > 1) {
+              el.style.transition = 'none';
+              el.style.transform = `translateY(${delta}px)`;
+              el.getBoundingClientRect(); // força o navegador a registrar a posição inicial
+              el.style.transition = 'transform 340ms cubic-bezier(0.22, 0.8, 0.26, 1)';
+              el.style.transform = '';
+              setTimeout(() => { el.style.transition = ''; }, 420);
+            }
+          }
+          if (id === movedId) movedEl = el;
+        });
+        if (movedEl) {
+          movedEl.classList.add('moved-flash');
+          setTimeout(() => movedEl.classList.remove('moved-flash'), 1000);
+          // Depois da animação, garante que a linha movida continue visível na tela
+          setTimeout(() => {
+            try { movedEl.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); } catch {}
+          }, 380);
+        }
+      }
+
+      // Sobe/desce um item do catálogo (usado pelo Catálogo e pelo modo edição do Cardápio)
+      function moveCatalogItem(id, dir, selector, rerender) {
+        if (reorderBusy) return;
+        const idx = appData.catalogo.findIndex((x) => x.id === id);
+        const target = idx + dir;
+        if (idx < 0 || target < 0 || target >= appData.catalogo.length) return;
+        reorderBusy = true;
+        setTimeout(() => { reorderBusy = false; }, 420);
+        const movedItem = appData.catalogo[idx];
+        const before = captureRects(selector);
+        const arr = appData.catalogo.map((x) => x.id);
+        [arr[idx], arr[target]] = [arr[target], arr[idx]];
+        applyOrderSync(arr);
+        rerender();
+        animateReorder(selector, before, movedItem.id);
+        showToast(`${movedItem.nome} ${dir < 0 ? 'subiu ↑' : 'desceu ↓'} (posição ${target + 1})`, 1700);
+      }
+
+      function refreshAfterCatalogChange() {
+        renderFeira();
+        renderResumo();
+        renderCatalogo();
+        renderFotosConfig();
+        renderWhatsAppConfig();
+        renderCardapio();
+      }
+
+      function askDeleteCatalogItem(id) {
+        const prod = appData.catalogo.find((p) => p.id === id);
+        if (!prod) return;
+        confirmDialog(
+          'Remover do Catálogo',
+          `Remover "${prod.nome}" do catálogo padrão? (O histórico de dias antigos com movimento continuará intacto.)`,
+          () => {
+            appData.catalogo = appData.catalogo.filter((p) => p.id !== id);
+            // Remove o item de qualquer dia do histórico onde esteja totalmente zerado
+            Object.values(appData.historico || {}).forEach((dayRec) => {
+              if (!dayRec || !Array.isArray(dayRec.itens)) return;
+              dayRec.itens = dayRec.itens.filter((it) => {
+                if (it.id !== id) return true;
+                const isZero = (parseInt(it.foi, 10) || 0) === 0
+                  && (parseInt(it.sobrou, 10) || 0) === 0
+                  && (parseInt(it.perda, 10) || 0) === 0
+                  && (!it.precosExtras || it.precosExtras.length === 0);
+                return !isZero;
+              });
+            });
+            persist();
+            refreshAfterCatalogChange();
+            showToast('Item removido do catálogo.');
+          },
+          'Remover'
+        );
+      }
+
+      // Renomeia um item em todas as telas. Retorna true se aplicou.
+      function renameCatalogItem(p, nome) {
+        const novoNome = (nome || '').trim();
+        if (!p || !novoNome) return false;
+        p.nome = novoNome;
+        // Sincroniza apenas o nome em todos os dias salvos no histórico (preserva preços e quantidades)
+        Object.values(appData.historico || {}).forEach((dayRec) => {
+          if (!dayRec || !Array.isArray(dayRec.itens)) return;
+          dayRec.itens.forEach((it) => {
+            if (it.id === p.id) it.nome = novoNome;
+          });
+        });
+        persist();
+        renderFeira();
+        renderResumo();
+        renderFotosConfig();
+        renderWhatsAppConfig();
+        if (currentTab !== 'catalogo') renderCatalogo();
+        // No modo edição do Cardápio não redesenha, para não tirar o cursor do campo
+        if (!(currentTab === 'cardapio' && menuEditMode)) renderCardapio();
+        return true;
+      }
+
+      function setCatalogPrice(p, value) {
+        if (!p) return;
+        p.precoPadrao = parseMoney(value);
+        // Atualiza o preço nos dias já criados onde o item ainda tem foi === 0
+        Object.values(appData.historico || {}).forEach((dayRec) => {
+          if (!dayRec || !Array.isArray(dayRec.itens)) return;
+          dayRec.itens.forEach((it) => {
+            if (it.id === p.id && (parseInt(it.foi, 10) || 0) === 0) {
+              it.preco = p.precoPadrao;
+            }
+          });
+        });
+        persist();
+        renderFeira();
+        renderResumo();
+        if (currentTab !== 'catalogo') renderCatalogo();
+        if (!(currentTab === 'cardapio' && menuEditMode)) renderCardapio();
+      }
+
+      function addCatalogItem(nome, preco, foto) {
+        const novo = {
+          id: uid('prod'),
+          nome,
+          precoPadrao: preco,
+          descricao: '',
+          foto: foto || null,
+          ativoNoCardapio: true
+        };
+        appData.catalogo.push(novo);
+        ensureDayRecord(currentDate);
+        persist();
+        refreshAfterCatalogChange();
+        showToast('Produto adicionado ao catálogo!');
+        return novo;
+      }
+
+      function openAddProductModal() {
+        let foto = null;
+        openModal(`
+          <div class="modal-title" style="margin-bottom:10px;">＋ Novo produto</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <input class="input" id="mAddName" type="text" maxlength="40" placeholder="Nome do item (ex: Sopa G)" autocomplete="off" aria-label="Nome do produto" />
+            <input class="input" id="mAddPrice" type="text" inputmode="decimal" placeholder="Preço R$ (ex: 10,00)" autocomplete="off" aria-label="Preço" />
+            <button class="btn btn-soft btn-sm btn-block" id="mAddPhotoBtn">📷 Adicionar foto (opcional)</button>
+            <img id="mAddPhotoPrev" alt="" style="display:none;width:96px;height:96px;object-fit:cover;border-radius:14px;margin:0 auto;" />
+            <input type="file" id="mNewPhotoInput" accept="image/*" style="display:none;" />
+          </div>
+          <div class="row" style="justify-content:flex-end;">
+            <button class="btn btn-soft btn-sm" id="mAddCancel">Cancelar</button>
+            <button class="btn btn-green btn-sm" id="mAddOk">Adicionar</button>
+          </div>
+        `);
+        $('mAddPhotoBtn').onclick = () => $('mNewPhotoInput').click();
+        $('mNewPhotoInput').onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            foto = await compressImageFile(file);
+            $('mAddPhotoPrev').src = foto;
+            $('mAddPhotoPrev').style.display = 'block';
+          } catch {
+            showToast('Erro ao processar a foto.');
+          }
+          e.target.value = '';
+        };
+        $('mAddCancel').onclick = closeModal;
+        $('mAddOk').onclick = () => {
+          const nome = $('mAddName').value.trim();
+          if (!nome) {
+            showToast('Digite o nome do novo produto.');
+            $('mAddName').focus();
+            return;
+          }
+          const preco = parseMoney($('mAddPrice').value);
+          closeModal();
+          addCatalogItem(nome, preco, foto);
+        };
+        setTimeout(() => { try { $('mAddName').focus(); } catch {} }, 60);
+      }
+
       setupDragReorder($('catList'), '.cat-row', (orderedIds) => {
         applyOrderSync(orderedIds);
         renderCatalogo();
@@ -4279,13 +4984,8 @@ Sobrou
         if (moveBtn) {
           const idx = parseInt(moveBtn.dataset.moveCat, 10);
           const dir = parseInt(moveBtn.dataset.dir, 10);
-          const target = idx + dir;
-          if (target >= 0 && target < appData.catalogo.length) {
-            const arr = appData.catalogo.map((x) => x.id);
-            [arr[idx], arr[target]] = [arr[target], arr[idx]];
-            applyOrderSync(arr);
-            renderCatalogo();
-          }
+          const item = appData.catalogo[idx];
+          if (item) moveCatalogItem(item.id, dir, '#catList .cat-row', renderCatalogo);
           return;
         }
 
@@ -4297,59 +4997,23 @@ Sobrou
         }
 
         const delBtn = e.target.closest('[data-del-cat]');
-        if (delBtn) {
-          const id = delBtn.dataset.delCat;
-          const prod = appData.catalogo.find((p) => p.id === id);
-          if (!prod) return;
-          confirmDialog(
-            'Remover do Catálogo',
-            `Remover "${prod.nome}" do catálogo padrão? (O histórico de dias antigos com movimento continuará intacto.)`,
-            () => {
-              appData.catalogo = appData.catalogo.filter((p) => p.id !== id);
-              // Remove o item de qualquer dia do histórico onde esteja totalmente zerado
-              Object.values(appData.historico || {}).forEach((dayRec) => {
-                if (!dayRec || !Array.isArray(dayRec.itens)) return;
-                dayRec.itens = dayRec.itens.filter((it) => {
-                  if (it.id !== id) return true;
-                  const isZero = (parseInt(it.foi, 10) || 0) === 0
-                    && (parseInt(it.sobrou, 10) || 0) === 0
-                    && (parseInt(it.perda, 10) || 0) === 0
-                    && (!it.precosExtras || it.precosExtras.length === 0);
-                  return !isZero;
-                });
-              });
-              persist();
-              renderCatalogo();
-              renderFeira();
-              renderResumo();
-              renderCardapio();
-              showToast('Item removido do catálogo.');
-            },
-            'Remover'
-          );
-        }
+        if (delBtn) askDeleteCatalogItem(delBtn.dataset.delCat);
+      });
+
+      $('photosGrid').addEventListener('input', (e) => {
+        if (!e.target.matches('[data-cat-desc]')) return;
+        const p = appData.catalogo.find((x) => x.id === e.target.dataset.catDesc);
+        if (!p) return;
+        p.descricao = e.target.value.slice(0, 300);
+        persist();
+        renderCardapio();
       });
 
       $('catList').addEventListener('change', (e) => {
         if (e.target.matches('[data-cat-name]')) {
           const p = appData.catalogo.find((x) => x.id === e.target.dataset.catName);
-          const novoNome = e.target.value.trim();
-          if (p && novoNome) {
-            p.nome = novoNome;
-            e.target.value = novoNome;
-            // Sincroniza apenas o nome em todos os dias salvos no histórico (preserva preços e quantidades)
-            Object.values(appData.historico || {}).forEach((dayRec) => {
-              if (!dayRec || !Array.isArray(dayRec.itens)) return;
-              dayRec.itens.forEach((it) => {
-                if (it.id === p.id) it.nome = novoNome;
-              });
-            });
-            persist();
-            renderFeira();
-            renderResumo();
-            renderCardapio();
-            renderFotosConfig();
-            renderWhatsAppConfig();
+          if (p && renameCatalogItem(p, e.target.value)) {
+            e.target.value = p.nome;
             showToast('Nome atualizado em todas as telas!');
           } else if (p) {
             e.target.value = p.nome;
@@ -4357,21 +5021,8 @@ Sobrou
         } else if (e.target.matches('[data-cat-price]')) {
           const p = appData.catalogo.find((x) => x.id === e.target.dataset.catPrice);
           if (p) {
-            p.precoPadrao = parseMoney(e.target.value);
+            setCatalogPrice(p, e.target.value);
             e.target.value = fmtInputPrice(p.precoPadrao);
-            // Atualiza o preço nos dias já criados onde o item ainda tem foi === 0
-            Object.values(appData.historico || {}).forEach((dayRec) => {
-              if (!dayRec || !Array.isArray(dayRec.itens)) return;
-              dayRec.itens.forEach((it) => {
-                if (it.id === p.id && (parseInt(it.foi, 10) || 0) === 0) {
-                  it.preco = p.precoPadrao;
-                }
-              });
-            });
-            persist();
-            renderFeira();
-            renderResumo();
-            renderCardapio();
           }
         } else if (e.target.matches('[data-cat-menu]')) {
           const p = appData.catalogo.find((x) => x.id === e.target.dataset.catMenu);
@@ -4406,6 +5057,8 @@ Sobrou
             p.foto = dataUrl;
             persist();
             renderCatalogo();
+            renderCardapio();
+            renderFotosConfig();
             showToast('Foto do item atualizada!');
           }
         } catch {
@@ -4421,25 +5074,11 @@ Sobrou
           showToast('Digite o nome do novo produto.');
           return;
         }
-        const novo = {
-          id: uid('prod'),
-          nome,
-          precoPadrao: preco,
-          foto: pendingNewCatPhoto,
-          ativoNoCardapio: true
-        };
-        appData.catalogo.push(novo);
-        ensureDayRecord(currentDate);
+        addCatalogItem(nome, preco, pendingNewCatPhoto);
         $('newCatName').value = '';
         $('newCatPrice').value = '';
         pendingNewCatPhoto = null;
         $('newCatPhotoPreview').style.display = 'none';
-        persist();
-        renderCatalogo();
-        renderFeira();
-        renderResumo();
-        renderCardapio();
-        showToast('Produto adicionado ao catálogo!');
       });
 
       // Banca & Logo
@@ -4693,54 +5332,235 @@ Sobrou
         renderCardapio();
       });
 
+      let menuEditMode = false;
+
+      $('btnMenuEdit').addEventListener('click', () => {
+        menuEditMode = !menuEditMode;
+        renderCardapio();
+        try { window.scrollTo(0, 0); document.body.scrollTop = 0; } catch {}
+      });
+
+      function priceTagHtml(p) {
+        return `<div class="price-wrap"><div class="price-tag">${escapeHtml(fmtMoney(p.precoPadrao))}</div></div>`;
+      }
+
+      function photoHtml(p, emojiSize) {
+        return `<div class="cg-photo">${p.foto ? `<img src="${p.foto}" alt="" />` : `<span class="ph" style="font-size:${emojiSize}px;">🥗</span>`}</div>`;
+      }
+
+      function renderCatalogEditor() {
+        const items = appData.catalogo;
+        const rows = items.map((p, i) => {
+          const hidden = p.ativoNoCardapio === false;
+          return `
+            <div class="ce-row ${hidden ? 'is-hidden' : ''}" data-item-id="${p.id}">
+              <button class="ce-photo" data-edit-photo="${p.id}" aria-label="Trocar foto de ${escapeHtml(p.nome)}">
+                ${p.foto ? `<img src="${p.foto}" alt="" />` : '<span class="ce-emoji">🥗</span>'}
+                <span class="ce-cam">📷</span>
+              </button>
+              <div class="ce-fields">
+                <input class="ce-input" type="text" maxlength="40" value="${escapeHtml(p.nome)}" data-ce-name="${p.id}" aria-label="Nome do produto" />
+                <label class="ce-price"><span>R$</span><input type="text" inputmode="decimal" value="${fmtInputPrice(p.precoPadrao)}" data-ce-price="${p.id}" aria-label="Preço de ${escapeHtml(p.nome)}" /></label>
+              </div>
+              <div class="ce-actions">
+                <button class="ce-btn" data-ce-move="-1" data-id="${p.id}" aria-label="Subir ${escapeHtml(p.nome)}" ${i === 0 ? 'disabled' : ''}>↑</button>
+                <button class="ce-btn" data-ce-move="1" data-id="${p.id}" aria-label="Descer ${escapeHtml(p.nome)}" ${i === items.length - 1 ? 'disabled' : ''}>↓</button>
+                <button class="ce-btn ce-toggle" data-ce-toggle="${p.id}">${hidden ? '👁️ Mostrar no cardápio' : '🙈 Ocultar do cardápio'}</button>
+                <button class="ce-btn ce-del" data-ce-del="${p.id}" aria-label="Remover ${escapeHtml(p.nome)}">🗑️</button>
+              </div>
+            </div>`;
+        }).join('');
+        return `
+          <div class="ce-list">${rows}</div>
+          <button class="ce-add" id="btnCeAdd">＋ Adicionar produto</button>
+          <div class="ce-note">A descrição de cada item fica em Catálogo › Fotos e Descrição.</div>`;
+      }
+
       function renderCardapio() {
         const isGrid = appData.config.menuLayout !== 'list';
         $('btnMenuGrid').classList.toggle('active', isGrid);
         $('btnMenuList').classList.toggle('active', !isGrid);
+        $('menuToolbar').classList.toggle('editing', menuEditMode);
+        $('btnMenuEdit').textContent = menuEditMode ? '✓ Concluir edição' : '✏️ Editar';
+        $('btnMenuEdit').classList.toggle('btn-green', menuEditMode);
+        $('btnMenuEdit').classList.toggle('btn-soft', !menuEditMode);
 
         if (appData.config.logo) {
           $('menuLogoImg').src = appData.config.logo;
           $('menuLogoImg').style.display = 'block';
+          $('menuLogoEmoji').style.display = 'none';
         } else {
           $('menuLogoImg').style.display = 'none';
+          $('menuLogoEmoji').style.display = 'flex';
         }
         $('menuTitle').textContent = appData.config.nomeBanca || 'Feira Fácil';
         $('menuSub').textContent = appData.config.subtitulo || '';
 
+        if (menuEditMode) {
+          $('menuItemsWrap').innerHTML = renderCatalogEditor();
+          return;
+        }
+
         const activeItems = appData.catalogo.filter((p) => p.ativoNoCardapio !== false);
         if (activeItems.length === 0) {
-          $('menuItemsWrap').innerHTML = `<div class="empty-state">Nenhum item ativo no cardápio. Ative itens na aba Catálogo.</div>`;
+          $('menuItemsWrap').innerHTML = `<div class="cg-empty">Nenhum produto no cardápio ainda.<br>Toque em “Editar” para adicionar ou mostrar produtos.</div>`;
           return;
         }
 
         if (isGrid) {
           $('menuItemsWrap').innerHTML = `
-            <div class="menu-grid">
-              ${activeItems.map((p) => `
-                <div class="menu-card-grid">
-                  <div class="pic">${p.foto ? `<img src="${p.foto}" alt="" />` : '<span style="font-size:34px;">🥗</span>'}</div>
-                  <div class="meta">
-                    <div class="m-name">${escapeHtml(p.nome)}</div>
-                    <div class="m-price">${fmtMoney(p.precoPadrao)}</div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          `;
+            <div class="cg-grid">
+              ${activeItems.map((p) => {
+                const d = (p.descricao || '').trim();
+                return `
+                <div class="cg-card">
+                  <div class="cg-media">${photoHtml(p, 44)}${priceTagHtml(p)}</div>
+                  <div class="cg-name">${escapeHtml(p.nome)}</div>
+                  ${d ? `<div class="cg-desc">${escapeHtml(d)}</div>` : ''}
+                </div>`;
+              }).join('')}
+            </div>`;
         } else {
           $('menuItemsWrap').innerHTML = `
-            <div class="menu-list">
-              ${activeItems.map((p) => `
-                <div class="menu-card-list">
-                  <div class="pic">${p.foto ? `<img src="${p.foto}" alt="" />` : '<span style="font-size:22px;">🥗</span>'}</div>
-                  <div class="m-name">${escapeHtml(p.nome)}</div>
-                  <div class="m-price">${fmtMoney(p.precoPadrao)}</div>
-                </div>
-              `).join('')}
-            </div>
-          `;
+            <div class="cg-list">
+              ${activeItems.map((p) => {
+                const d = (p.descricao || '').trim();
+                return `
+                <div class="cg-li">
+                  ${photoHtml(p, 28)}
+                  <div class="cg-info">
+                    <div class="cg-name">${escapeHtml(p.nome)}</div>
+                    ${d ? `<div class="cg-desc">${escapeHtml(d)}</div>` : ''}
+                  </div>
+                  ${priceTagHtml(p)}
+                </div>`;
+              }).join('')}
+            </div>`;
         }
       }
+
+      $('menuItemsWrap').addEventListener('click', (e) => {
+        if (!menuEditMode) return;
+        const photoBtn = e.target.closest('[data-edit-photo]');
+        if (photoBtn) {
+          editingPhotoCatId = photoBtn.dataset.editPhoto;
+          $('editCatPhotoInput').click();
+          return;
+        }
+        const moveBtn = e.target.closest('[data-ce-move]');
+        if (moveBtn) {
+          moveCatalogItem(moveBtn.dataset.id, parseInt(moveBtn.dataset.ceMove, 10), '#menuItemsWrap .ce-row', renderCardapio);
+          return;
+        }
+        const toggleBtn = e.target.closest('[data-ce-toggle]');
+        if (toggleBtn) {
+          const p = appData.catalogo.find((x) => x.id === toggleBtn.dataset.ceToggle);
+          if (!p) return;
+          p.ativoNoCardapio = p.ativoNoCardapio === false;
+          persist();
+          renderCardapio();
+          renderCatalogo();
+          showToast(p.ativoNoCardapio ? `${p.nome} voltou ao cardápio.` : `${p.nome} ficou oculto no cardápio.`);
+          return;
+        }
+        const delBtn = e.target.closest('[data-ce-del]');
+        if (delBtn) {
+          askDeleteCatalogItem(delBtn.dataset.ceDel);
+          return;
+        }
+        if (e.target.closest('#btnCeAdd')) openAddProductModal();
+      });
+
+      $('menuItemsWrap').addEventListener('change', (e) => {
+        if (!menuEditMode) return;
+        if (e.target.matches('[data-ce-name]')) {
+          const p = appData.catalogo.find((x) => x.id === e.target.dataset.ceName);
+          if (!p) return;
+          if (renameCatalogItem(p, e.target.value)) {
+            e.target.value = p.nome;
+            showToast('Nome atualizado em todas as telas!');
+          } else {
+            e.target.value = p.nome;
+          }
+        } else if (e.target.matches('[data-ce-price]')) {
+          const p = appData.catalogo.find((x) => x.id === e.target.dataset.cePrice);
+          if (!p) return;
+          setCatalogPrice(p, e.target.value);
+          e.target.value = fmtInputPrice(p.precoPadrao);
+        }
+      });
+
+      // Quebra um texto em linhas que caibam na largura dada (máx. maxLines, com reticências)
+      function wrapCanvasText(ctx, text, maxW, maxLines) {
+        if (!text) return [];
+        const lines = [];
+        text.split(/\n+/).forEach((para) => {
+          let cur = '';
+          para.split(/\s+/).filter(Boolean).forEach((w) => {
+            const test = cur ? `${cur} ${w}` : w;
+            if (ctx.measureText(test).width <= maxW) {
+              cur = test;
+            } else {
+              if (cur) lines.push(cur);
+              cur = w;
+            }
+          });
+          if (cur) lines.push(cur);
+        });
+        if (lines.length > maxLines) {
+          lines.length = maxLines;
+          let last = lines[maxLines - 1];
+          while (last.length > 1 && ctx.measureText(`${last}…`).width > maxW) last = last.slice(0, -1);
+          lines[maxLines - 1] = `${last.replace(/\s+$/, '')}…`;
+        }
+        return lines;
+      }
+
+      function cgRoundRect(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      // Etiqueta amarela de preço (um pouco inclinada), com furo de barbante
+      function drawPriceTag(ctx, x, y, text) {
+        const h = 56;
+        ctx.save();
+        ctx.font = `800 34px ${CG_FONT}`;
+        const tw = ctx.measureText(text).width;
+        const w = 56 + tw + 26;
+        ctx.translate(x, y + h / 2);
+        ctx.rotate(-2 * Math.PI / 180);
+        ctx.shadowColor = 'rgba(23,48,31,0.35)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 3;
+        ctx.fillStyle = '#ffc933';
+        ctx.beginPath();
+        ctx.moveTo(30, -h / 2);
+        ctx.lineTo(w, -h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.lineTo(30, h / 2);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#fbfcf6';
+        ctx.beginPath();
+        ctx.arc(26, 0, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#17301f';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 52, 2);
+        ctx.restore();
+      }
+
+      const CG_FONT = '"Roboto Condensed","Arial Narrow","Helvetica Neue",sans-serif';
 
       $('btnExportMenuPng').addEventListener('click', async () => {
         const activeItems = appData.catalogo.filter((p) => p.ativoNoCardapio !== false);
@@ -4753,74 +5573,157 @@ Sobrou
         const photos = await Promise.all(activeItems.map((p) => loadImg(p.foto)));
 
         const W = 900;
-        const pad = 36;
+        const pad = 40;
         const cols = 2;
-        const gap = 22;
+        const gap = 28;
         const cardW = (W - pad * 2 - gap) / cols;
-        const cardH = 320;
+        const photoH = cardW;
+        const nameFont = `800 36px ${CG_FONT}`;
+        const nameLH = 40;
+        const descFont = `500 22px ${CG_FONT}`;
+        const descLH = 30;
+        const mctx = document.createElement('canvas').getContext('2d');
+
+        mctx.font = nameFont;
+        const nameLines = activeItems.map((p) => wrapCanvasText(mctx, p.nome, cardW - 8, 2));
+        mctx.font = descFont;
+        const descLines = activeItems.map((p) => wrapCanvasText(mctx, (p.descricao || '').trim(), cardW - 8, 4));
+        mctx.font = `500 24px ${CG_FONT}`;
+        const subLines = wrapCanvasText(mctx, (appData.config.subtitulo || '').trim(), 620, 3);
+
+        // Altura do cabeçalho: toldo + logo + título + subtítulo
+        const awningH = 72;
+        const scallop = 18;
+        const logoR = 54;
+        let headerH = awningH + scallop + 44 + logoR * 2 + 44 + 46;
+        if (subLines.length) headerH += 20 + subLines.length * 32;
+        headerH += 40;
+
         const rowsCount = Math.ceil(activeItems.length / cols);
-        const headerH = logoImg ? 200 : 120;
-        const H = headerH + rowsCount * (cardH + gap) + pad;
+        const rowH = [];
+        for (let r = 0; r < rowsCount; r++) {
+          let h = 0;
+          for (let c = 0; c < cols; c++) {
+            const i = r * cols + c;
+            if (i >= activeItems.length) continue;
+            let ch = photoH + 28 + 16 + nameLines[i].length * nameLH;
+            if (descLines[i].length) ch += 8 + descLines[i].length * descLH;
+            h = Math.max(h, ch);
+          }
+          rowH.push(h + 40);
+        }
+        const H = headerH + rowH.reduce((a, b) => a + b, 0) + pad;
 
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#fbfcf6';
         ctx.fillRect(0, 0, W, H);
 
-        let y = pad;
+        // Toldo listrado com borda em arcos
+        const stripe = 36;
+        ctx.save();
+        ctx.shadowColor = 'rgba(23,48,31,0.3)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 4;
+        ctx.fillStyle = '#1b6b3a';
+        ctx.fillRect(0, 0, W, awningH);
+        ctx.restore();
+        for (let i = 0, x = 0; x < W; i++, x += stripe) {
+          ctx.fillStyle = i % 2 === 0 ? '#1b6b3a' : '#f4f8ec';
+          ctx.fillRect(x, 0, stripe, awningH);
+          ctx.beginPath();
+          ctx.arc(x + stripe / 2, awningH, stripe / 2, 0, Math.PI);
+          ctx.fill();
+        }
+
+        // Logo (ou selo com folha) com anel branco
+        let y = awningH + scallop + 44;
+        const cx = W / 2;
+        const cy = y + logoR;
+        ctx.save();
+        ctx.shadowColor = 'rgba(23,48,31,0.3)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 4;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(cx, cy, logoR + 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
         if (logoImg) {
-          drawImageCover(ctx, logoImg, W / 2 - 46, y, 92, 92, 46);
-          y += 108;
+          drawImageCover(ctx, logoImg, cx - logoR, cy - logoR, logoR * 2, logoR * 2, logoR);
+        } else {
+          ctx.fillStyle = '#dfead7';
+          ctx.beginPath();
+          ctx.arc(cx, cy, logoR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#17301f';
+          ctx.font = '58px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🥬', cx, cy + 4);
         }
 
+        ctx.textBaseline = 'alphabetic';
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#f8fafc';
-        ctx.font = 'bold 34px sans-serif';
-        ctx.fillText(appData.config.nomeBanca || 'Feira Fácil', W / 2, y + 26);
+        ctx.fillStyle = '#17301f';
+        let title = appData.config.nomeBanca || 'Feira Fácil';
+        let tSize = 64;
+        ctx.font = `800 ${tSize}px ${CG_FONT}`;
+        while (ctx.measureText(title).width > W - 2 * pad && tSize > 30) {
+          tSize -= 2;
+          ctx.font = `800 ${tSize}px ${CG_FONT}`;
+        }
+        y = cy + logoR + 44 + 46;
+        ctx.fillText(title, cx, y);
 
-        if (appData.config.subtitulo) {
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '600 18px sans-serif';
-          ctx.fillText(appData.config.subtitulo, W / 2, y + 54);
+        if (subLines.length) {
+          ctx.fillStyle = '#566a5c';
+          ctx.font = `500 24px ${CG_FONT}`;
+          subLines.forEach((ln, i) => ctx.fillText(ln, cx, y + 20 + 24 + i * 32));
         }
 
-        const startY = headerH;
+        // Produtos
+        ctx.textAlign = 'left';
         activeItems.forEach((p, idx) => {
           const r = Math.floor(idx / cols);
           const c = idx % cols;
           const x = pad + c * (cardW + gap);
-          const cy = startY + r * (cardH + gap);
+          const top = headerH + rowH.slice(0, r).reduce((a, b) => a + b, 0);
 
-          ctx.fillStyle = '#1e293b';
-          ctx.fillRect(x, cy, cardW, cardH);
-          ctx.strokeStyle = '#334155';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(x, cy, cardW, cardH);
-
-          const imgH = 220;
           const img = photos[idx];
           if (img) {
-            drawImageCover(ctx, img, x, cy, cardW, imgH, 8);
+            drawImageCover(ctx, img, x, top, cardW, photoH, 24);
           } else {
-            ctx.fillStyle = '#273449';
-            ctx.fillRect(x, cy, cardW, imgH);
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = '64px sans-serif';
+            ctx.fillStyle = '#dfead7';
+            cgRoundRect(ctx, x, top, cardW, photoH, 24);
+            ctx.fill();
+            ctx.globalAlpha = 0.6;
+            ctx.font = '110px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('🥗', x + cardW / 2, cy + imgH / 2 + 22);
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#17301f';
+            ctx.fillText('🥗', x + cardW / 2, top + photoH / 2 + 6);
+            ctx.globalAlpha = 1;
+            ctx.textBaseline = 'alphabetic';
+            ctx.textAlign = 'left';
           }
 
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = 'bold 21px sans-serif';
-          ctx.fillText(p.nome.slice(0, 24), x + cardW / 2, cy + imgH + 38);
+          drawPriceTag(ctx, x + 18, top + photoH - 28, fmtMoney(p.precoPadrao));
 
-          ctx.fillStyle = '#22c55e';
-          ctx.font = 'bold 26px sans-serif';
-          ctx.fillText(fmtMoney(p.precoPadrao), x + cardW / 2, cy + imgH + 74);
+          let ty = top + photoH + 28 + 16 + 30;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#17301f';
+          ctx.font = nameFont;
+          nameLines[idx].forEach((ln, i) => ctx.fillText(ln, x + 2, ty + i * nameLH));
+          ty += (nameLines[idx].length - 1) * nameLH;
+          if (descLines[idx].length) {
+            ctx.fillStyle = '#566a5c';
+            ctx.font = descFont;
+            descLines[idx].forEach((ln, i) => ctx.fillText(ln, x + 2, ty + 8 + 24 + i * descLH));
+          }
         });
 
         await deliverCanvasPng(canvas, `cardapio-${todayISO()}.png`, 'Imagem do cardápio salva!');
@@ -4882,7 +5785,7 @@ Sobrou
 
       async function boot() {
         await openDB();
-        const { state, src } = await loadStoredState();
+        const { state, src, migrated } = await loadStoredState();
         if (state) {
           appData = state;
         } else if (src === 'corrupt') {
@@ -4908,7 +5811,7 @@ Sobrou
         initBackHandling();
 
         // Migra dados antigos / reserva para o formato novo logo no primeiro uso
-        if (src === 'legacy' || src === 'ls') {
+        if (src === 'legacy' || src === 'ls' || migrated) {
           dirty = true;
           flushPersist();
         }
