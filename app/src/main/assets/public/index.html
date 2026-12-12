@@ -1394,39 +1394,41 @@
       word-break: break-word;
     }
 
-    .cg-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cg-li {
+    /* Títulos de seção do Cardápio */
+    .cg-section {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 2px dotted var(--line);
+      gap: 10px;
+      margin: 26px 0 12px;
+      font-family: var(--cg-display);
+      font-weight: 800;
+      font-size: 22px;
+      line-height: 1.1;
     }
 
-    .cg-li:last-child {
-      border-bottom: none;
+    .cg-section:first-child {
+      margin-top: 4px;
     }
 
-    .cg-li .cg-photo {
-      width: 74px;
-      height: 74px;
-      aspect-ratio: auto;
+    .cg-section::before {
+      content: "";
+      width: 6px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--sun);
       flex-shrink: 0;
-      border-radius: 14px;
     }
 
-    .cg-li .cg-info {
+    .cg-section::after {
+      content: "";
       flex: 1;
-      min-width: 0;
+      height: 2px;
+      background: var(--line);
     }
 
-    .cg-li .price-wrap {
-      position: static;
-      flex-shrink: 0;
+    .weight-row select.input {
+      text-align: left;
+      text-align-last: left;
     }
 
     /* Modo edição do catálogo */
@@ -1601,6 +1603,110 @@
       line-height: 1.4;
       color: var(--muted);
       text-align: center;
+    }
+
+    /* Cardápio em "Lista": tabela Produto | Peso | Valor */
+    .cg-weight {
+      margin: 0 0 3px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--leaf);
+    }
+
+    .cg-table {
+      border: 2px solid var(--leaf);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .cg-tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 70px 92px;
+    }
+
+    .cg-table.no-peso .cg-tr {
+      grid-template-columns: minmax(0, 1fr) 96px;
+    }
+
+    .cg-thead {
+      background: var(--leaf);
+      color: #ffffff;
+      font-family: var(--cg-display);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .cg-tr > div {
+      padding: 10px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .cg-thead > div {
+      padding: 12px 6px;
+    }
+
+    .cg-tr > div + div {
+      border-left: 1.5px dashed var(--line);
+    }
+
+    .cg-thead > div + div {
+      border-left-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .cg-tr:not(.cg-thead):nth-child(even) {
+      background: #eaf3e2;
+    }
+
+    .cg-td-name .cg-name {
+      font-size: 17px;
+      margin-bottom: 0;
+    }
+
+    .cg-td-name .cg-desc {
+      margin-top: 3px;
+    }
+
+    .cg-td-peso {
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .cg-td-valor {
+      align-items: flex-end;
+      font-family: var(--cg-display);
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--leaf);
+      white-space: nowrap;
+    }
+
+    /* Campo de peso médio (Catálogo › Fotos e Descrição) */
+    .weight-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .weight-row .input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 8px;
+      font-size: 14px;
+      text-align: right;
     }
 
     /* ==========================================================================
@@ -2010,7 +2116,7 @@
               <div>
                 <div style="font-size:13.5px;font-weight:800;">📷 Fotos e Descrição dos Itens</div>
                 <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;" id="photosCountLabel">0 de 0 itens com foto</div>
-                <div class="tab-hint">A foto aparece na Feira e no Cardápio. A descrição (o que vem no item) aparece só no Cardápio — sem descrição, o item mostra apenas foto, nome e preço.</div>
+                <div class="tab-hint">A foto aparece na Feira e no Cardápio. A descrição (o que vem no item), o peso médio e a seção (Kits Grandes, Kits Pequenos…) aparecem só no Cardápio — sem descrição e sem peso, o item mostra apenas foto, nome e preço.</div>
               </div>
               <button class="btn btn-red-soft btn-sm" id="btnClearAllPhotos">🗑️ Limpar todas</button>
             </div>
@@ -2316,7 +2422,7 @@
       /* ========================================================================
          3. ARMAZENAMENTO OFFLINE (INDEXEDDB + RESERVA LOCALSTORAGE + VALIDAÇÃO)
          ======================================================================== */
-      const SCHEMA_VERSION = 3;
+      const SCHEMA_VERSION = 5;
       const DB_NAME = 'FeiraFacilDB';
       const DB_STORE = 'state';
       const DB_KEY_LEGACY = 'app_data_v1';       // formato antigo (estado completo com fotos)
@@ -2477,6 +2583,8 @@
             nome: cleanStr(p.nome, 80).trim() || 'Item',
             precoPadrao: parseMoney(p.precoPadrao),
             descricao: cleanStr(p.descricao, 300).trim(),
+            pesoMedio: p.pesoMedio === undefined ? (DEFAULT_PESOS[id] || 0) : cleanInt(p.pesoMedio, 99999),
+            secao: p.secao === undefined ? (DEFAULT_SECOES[id] || '') : cleanStr(p.secao, 40).trim(),
             foto: cleanImg(p.foto),
             ativoNoCardapio: p.ativoNoCardapio !== false
           });
@@ -2657,21 +2765,25 @@
          4. ESTADO INICIAL, 14 ITENS PRÉ-CADASTRADOS E MODELOS DE WHATSAPP
          ======================================================================== */
       const DEFAULT_CATALOG = [
-        { id: 'sopa_gde', nome: 'Sopa G', precoPadrao: 12.00, foto: null, ativoNoCardapio: true },
-        { id: 'salada_gde', nome: 'Salada G', precoPadrao: 12.00, foto: null, ativoNoCardapio: true },
-        { id: 'abobora_gde', nome: 'Abóbora G', precoPadrao: 14.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_sopa', nome: 'Sopa P', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_salada', nome: 'Salada P', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_abobora', nome: 'Abóbora P', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_vagem_pura', nome: 'Vagem P', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
-        { id: 'kit_vagem_mist', nome: 'Vagem M', precoPadrao: 10.00, foto: null, ativoNoCardapio: true },
-        { id: 'cenoura_rod', nome: 'Cenoura R', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
-        { id: 'cenoura_pic', nome: 'Cenoura P', precoPadrao: 8.00, foto: null, ativoNoCardapio: true },
-        { id: 'couve_mant', nome: 'Couve M', precoPadrao: 5.00, foto: null, ativoNoCardapio: true },
-        { id: 'couve_verde', nome: 'Couve V', precoPadrao: 5.00, foto: null, ativoNoCardapio: true },
-        { id: 'couve_peq', nome: 'Couve P', precoPadrao: 3.00, foto: null, ativoNoCardapio: true },
-        { id: 'repolho', nome: 'Repolho', precoPadrao: 3.00, foto: null, ativoNoCardapio: true }
+        { id: 'sopa_gde', nome: 'Sopa G', precoPadrao: 12.00, pesoMedio: 700, secao: 'Kits Grandes', foto: null, ativoNoCardapio: true },
+        { id: 'salada_gde', nome: 'Salada G', precoPadrao: 12.00, pesoMedio: 600, secao: 'Kits Grandes', foto: null, ativoNoCardapio: true },
+        { id: 'abobora_gde', nome: 'Abóbora G', precoPadrao: 14.00, pesoMedio: 700, secao: 'Kits Grandes', foto: null, ativoNoCardapio: true },
+        { id: 'kit_sopa', nome: 'Sopa P', precoPadrao: 8.00, pesoMedio: 500, secao: 'Kits Pequenos', foto: null, ativoNoCardapio: true },
+        { id: 'kit_salada', nome: 'Salada P', precoPadrao: 8.00, pesoMedio: 350, secao: 'Kits Pequenos', foto: null, ativoNoCardapio: true },
+        { id: 'kit_abobora', nome: 'Abóbora P', precoPadrao: 10.00, pesoMedio: 450, secao: 'Kits Pequenos', foto: null, ativoNoCardapio: true },
+        { id: 'kit_vagem_pura', nome: 'Vagem P', precoPadrao: 10.00, pesoMedio: 300, secao: 'Kits Pequenos', foto: null, ativoNoCardapio: true },
+        { id: 'kit_vagem_mist', nome: 'Vagem M', precoPadrao: 10.00, pesoMedio: 330, secao: 'Kits Pequenos', foto: null, ativoNoCardapio: true },
+        { id: 'cenoura_rod', nome: 'Cenoura R', precoPadrao: 8.00, pesoMedio: 400, secao: 'Kits Pequenos', foto: null, ativoNoCardapio: true },
+        { id: 'cenoura_pic', nome: 'Cenoura P', precoPadrao: 8.00, pesoMedio: 400, secao: 'Kits Pequenos', foto: null, ativoNoCardapio: true },
+        { id: 'couve_mant', nome: 'Couve M', precoPadrao: 5.00, pesoMedio: 230, secao: 'Couves e Repolho', foto: null, ativoNoCardapio: true },
+        { id: 'couve_verde', nome: 'Couve V', precoPadrao: 5.00, pesoMedio: 230, secao: 'Couves e Repolho', foto: null, ativoNoCardapio: true },
+        { id: 'couve_peq', nome: 'Couve P', precoPadrao: 3.00, pesoMedio: 170, secao: 'Couves e Repolho', foto: null, ativoNoCardapio: true },
+        { id: 'repolho', nome: 'Repolho', precoPadrao: 3.00, pesoMedio: 250, secao: 'Couves e Repolho', foto: null, ativoNoCardapio: true }
       ];
+
+      // Peso médio padrão (g) por item, aplicado a bases antigas que ainda não tinham esse campo
+      const DEFAULT_PESOS = Object.fromEntries(DEFAULT_CATALOG.map((p) => [p.id, p.pesoMedio]));
+      const DEFAULT_SECOES = Object.fromEntries(DEFAULT_CATALOG.map((p) => [p.id, p.secao]));
 
       // Nomes/preços/ordem padrão das versões 1 e 2 (usados só para migrar quem nunca os alterou)
       const LEGACY_DEFAULTS = {
@@ -4683,6 +4795,17 @@ Sobrou
             <div class="photo-card-body">
               <div class="photo-card-name">${escapeHtml(p.nome)}</div>
               <textarea class="textarea photo-desc" rows="3" maxlength="300" data-cat-desc="${p.id}" aria-label="Descrição de ${escapeHtml(p.nome)}" placeholder="O que vem neste item? (aparece no Cardápio)">${escapeHtml(p.descricao || '')}</textarea>
+              <label class="weight-row">Seção
+                <select class="input" data-cat-secao="${p.id}" aria-label="Seção de ${escapeHtml(p.nome)} no cardápio">
+                  <option value="">Sem seção</option>
+                  ${secaoNames().map((s) => `<option value="${escapeHtml(s)}" ${s === (p.secao || '') ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+                  <option value="__new__">＋ Nova seção…</option>
+                </select>
+              </label>
+              <label class="weight-row">Peso médio
+                <input class="input" type="text" inputmode="numeric" maxlength="5" data-cat-peso="${p.id}" value="${p.pesoMedio > 0 ? p.pesoMedio : ''}" placeholder="ex: 700" aria-label="Peso médio de ${escapeHtml(p.nome)} em gramas" />
+                <span>g</span>
+              </label>
               <div class="photo-card-actions">
                 <button class="btn btn-blue btn-sm btn-block" data-photo-change="${p.id}">
                   ${p.foto ? '📷 Trocar Foto' : '📷 Adicionar Foto'}
@@ -4912,12 +5035,14 @@ Sobrou
         if (!(currentTab === 'cardapio' && menuEditMode)) renderCardapio();
       }
 
-      function addCatalogItem(nome, preco, foto) {
+      function addCatalogItem(nome, preco, foto, secao) {
         const novo = {
           id: uid('prod'),
           nome,
           precoPadrao: preco,
           descricao: '',
+          pesoMedio: 0,
+          secao: (secao || '').trim(),
           foto: foto || null,
           ativoNoCardapio: true
         };
@@ -4936,6 +5061,10 @@ Sobrou
           <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
             <input class="input" id="mAddName" type="text" maxlength="40" placeholder="Nome do item (ex: Sopa G)" autocomplete="off" aria-label="Nome do produto" />
             <input class="input" id="mAddPrice" type="text" inputmode="decimal" placeholder="Preço R$ (ex: 10,00)" autocomplete="off" aria-label="Preço" />
+            <select class="input" id="mAddSecao" aria-label="Seção no cardápio">
+              <option value="">Sem seção</option>
+              ${secaoNames().map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('')}
+            </select>
             <button class="btn btn-soft btn-sm btn-block" id="mAddPhotoBtn">📷 Adicionar foto (opcional)</button>
             <img id="mAddPhotoPrev" alt="" style="display:none;width:96px;height:96px;object-fit:cover;border-radius:14px;margin:0 auto;" />
             <input type="file" id="mNewPhotoInput" accept="image/*" style="display:none;" />
@@ -4967,9 +5096,12 @@ Sobrou
             return;
           }
           const preco = parseMoney($('mAddPrice').value);
+          const secao = $('mAddSecao').value;
           closeModal();
-          addCatalogItem(nome, preco, foto);
+          addCatalogItem(nome, preco, foto, secao);
         };
+        const ultima = appData.catalogo.length ? (appData.catalogo[appData.catalogo.length - 1].secao || '') : '';
+        if (ultima) $('mAddSecao').value = ultima;
         setTimeout(() => { try { $('mAddName').focus(); } catch {} }, 60);
       }
 
@@ -5000,7 +5132,71 @@ Sobrou
         if (delBtn) askDeleteCatalogItem(delBtn.dataset.delCat);
       });
 
+      function secaoNames() {
+        const seen = [];
+        appData.catalogo.forEach((p) => {
+          const s = (p.secao || '').trim();
+          if (s && !seen.includes(s)) seen.push(s);
+        });
+        return seen;
+      }
+
+      function openNewSecaoModal(onOk) {
+        openModal(`
+          <div class="modal-title" style="margin-bottom:10px;">＋ Nova seção</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <input class="input" id="mSecName" type="text" maxlength="40" placeholder="Ex: Kits Grandes" autocomplete="off" aria-label="Nome da seção" />
+          </div>
+          <div class="row" style="justify-content:flex-end;">
+            <button class="btn btn-soft btn-sm" id="mSecCancel">Cancelar</button>
+            <button class="btn btn-green btn-sm" id="mSecOk">Criar</button>
+          </div>
+        `);
+        $('mSecCancel').onclick = closeModal;
+        $('mSecOk').onclick = () => {
+          const nome = $('mSecName').value.trim();
+          if (!nome) {
+            showToast('Digite o nome da seção.');
+            $('mSecName').focus();
+            return;
+          }
+          closeModal();
+          onOk(nome);
+        };
+        setTimeout(() => { try { $('mSecName').focus(); } catch {} }, 60);
+      }
+
+      $('photosGrid').addEventListener('change', (e) => {
+        if (!e.target.matches('[data-cat-secao]')) return;
+        const p = appData.catalogo.find((x) => x.id === e.target.dataset.catSecao);
+        if (!p) return;
+        if (e.target.value === '__new__') {
+          e.target.value = p.secao || '';
+          openNewSecaoModal((nome) => {
+            p.secao = nome;
+            persist();
+            renderFotosConfig();
+            renderCardapio();
+          });
+          return;
+        }
+        p.secao = e.target.value;
+        persist();
+        renderFotosConfig();
+        renderCardapio();
+      });
+
       $('photosGrid').addEventListener('input', (e) => {
+        if (e.target.matches('[data-cat-peso]')) {
+          const p = appData.catalogo.find((x) => x.id === e.target.dataset.catPeso);
+          if (!p) return;
+          const digits = e.target.value.replace(/\D/g, '').slice(0, 5);
+          if (digits !== e.target.value) e.target.value = digits;
+          p.pesoMedio = cleanInt(digits, 99999);
+          persist();
+          renderCardapio();
+          return;
+        }
         if (!e.target.matches('[data-cat-desc]')) return;
         const p = appData.catalogo.find((x) => x.id === e.target.dataset.catDesc);
         if (!p) return;
@@ -5373,7 +5569,7 @@ Sobrou
         return `
           <div class="ce-list">${rows}</div>
           <button class="ce-add" id="btnCeAdd">＋ Adicionar produto</button>
-          <div class="ce-note">A descrição de cada item fica em Catálogo › Fotos e Descrição.</div>`;
+          <div class="ce-note">A descrição, o peso e a seção de cada item ficam em Catálogo › Fotos e Descrição.</div>`;
       }
 
       function renderCardapio() {
@@ -5407,36 +5603,44 @@ Sobrou
           return;
         }
 
-        if (isGrid) {
-          $('menuItemsWrap').innerHTML = `
+        const groups = groupBySecao(activeItems);
+        const temPeso = activeItems.some((p) => (p.pesoMedio || 0) > 0);
+        $('menuItemsWrap').innerHTML = groups.map((g) => {
+          const titulo = g.nome ? `<div class="cg-section">${escapeHtml(g.nome)}</div>` : '';
+          if (isGrid) {
+            return titulo + `
             <div class="cg-grid">
-              ${activeItems.map((p) => {
+              ${g.itens.map((p) => {
                 const d = (p.descricao || '').trim();
                 return `
                 <div class="cg-card">
                   <div class="cg-media">${photoHtml(p, 44)}${priceTagHtml(p)}</div>
                   <div class="cg-name">${escapeHtml(p.nome)}</div>
+                  ${(p.pesoMedio || 0) > 0 ? `<div class="cg-weight">${escapeHtml(fmtPeso(p.pesoMedio))}</div>` : ''}
                   ${d ? `<div class="cg-desc">${escapeHtml(d)}</div>` : ''}
                 </div>`;
               }).join('')}
             </div>`;
-        } else {
-          $('menuItemsWrap').innerHTML = `
-            <div class="cg-list">
-              ${activeItems.map((p) => {
+          }
+          return titulo + `
+            <div class="cg-table ${temPeso ? '' : 'no-peso'}">
+              <div class="cg-tr cg-thead">
+                <div>Produto</div>${temPeso ? '<div>Peso</div>' : ''}<div>Valor</div>
+              </div>
+              ${g.itens.map((p) => {
                 const d = (p.descricao || '').trim();
                 return `
-                <div class="cg-li">
-                  ${photoHtml(p, 28)}
-                  <div class="cg-info">
+                <div class="cg-tr">
+                  <div class="cg-td-name">
                     <div class="cg-name">${escapeHtml(p.nome)}</div>
                     ${d ? `<div class="cg-desc">${escapeHtml(d)}</div>` : ''}
                   </div>
-                  ${priceTagHtml(p)}
+                  ${temPeso ? `<div class="cg-td-peso">${escapeHtml(fmtPeso(p.pesoMedio))}</div>` : ''}
+                  <div class="cg-td-valor">${escapeHtml(fmtMoney(p.precoPadrao))}</div>
                 </div>`;
               }).join('')}
             </div>`;
-        }
+        }).join('');
       }
 
       $('menuItemsWrap').addEventListener('click', (e) => {
@@ -5562,66 +5766,28 @@ Sobrou
 
       const CG_FONT = '"Roboto Condensed","Arial Narrow","Helvetica Neue",sans-serif';
 
-      $('btnExportMenuPng').addEventListener('click', async () => {
-        const activeItems = appData.catalogo.filter((p) => p.ativoNoCardapio !== false);
-        if (activeItems.length === 0) {
-          showToast('Nenhum item ativo no cardápio.');
-          return;
-        }
+      function fmtPeso(g) {
+        const n = Number(g) || 0;
+        if (n <= 0) return '';
+        if (n >= 1000) return `${(n / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} kg`;
+        return `${n} g`;
+      }
 
-        const logoImg = await loadImg(appData.config.logo);
-        const photos = await Promise.all(activeItems.map((p) => loadImg(p.foto)));
-
-        const W = 900;
-        const pad = 40;
-        const cols = 2;
-        const gap = 28;
-        const cardW = (W - pad * 2 - gap) / cols;
-        const photoH = cardW;
-        const nameFont = `800 36px ${CG_FONT}`;
-        const nameLH = 40;
-        const descFont = `500 22px ${CG_FONT}`;
-        const descLH = 30;
-        const mctx = document.createElement('canvas').getContext('2d');
-
-        mctx.font = nameFont;
-        const nameLines = activeItems.map((p) => wrapCanvasText(mctx, p.nome, cardW - 8, 2));
-        mctx.font = descFont;
-        const descLines = activeItems.map((p) => wrapCanvasText(mctx, (p.descricao || '').trim(), cardW - 8, 4));
+      // Cabeçalho do catálogo (toldo, logo, nome e subtítulo). Retorna a altura usada.
+      function menuHeaderLayout(mctx, W) {
         mctx.font = `500 24px ${CG_FONT}`;
         const subLines = wrapCanvasText(mctx, (appData.config.subtitulo || '').trim(), 620, 3);
-
-        // Altura do cabeçalho: toldo + logo + título + subtítulo
         const awningH = 72;
         const scallop = 18;
         const logoR = 54;
         let headerH = awningH + scallop + 44 + logoR * 2 + 44 + 46;
         if (subLines.length) headerH += 20 + subLines.length * 32;
         headerH += 40;
+        return { subLines, awningH, scallop, logoR, headerH };
+      }
 
-        const rowsCount = Math.ceil(activeItems.length / cols);
-        const rowH = [];
-        for (let r = 0; r < rowsCount; r++) {
-          let h = 0;
-          for (let c = 0; c < cols; c++) {
-            const i = r * cols + c;
-            if (i >= activeItems.length) continue;
-            let ch = photoH + 28 + 16 + nameLines[i].length * nameLH;
-            if (descLines[i].length) ch += 8 + descLines[i].length * descLH;
-            h = Math.max(h, ch);
-          }
-          rowH.push(h + 40);
-        }
-        const H = headerH + rowH.reduce((a, b) => a + b, 0) + pad;
-
-        const canvas = document.createElement('canvas');
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext('2d');
-
-        ctx.fillStyle = '#fbfcf6';
-        ctx.fillRect(0, 0, W, H);
-
+      function drawMenuHeader(ctx, W, pad, logoImg, hd) {
+        const { subLines, awningH, scallop, logoR } = hd;
         // Toldo listrado com borda em arcos
         const stripe = 36;
         ctx.save();
@@ -5669,7 +5835,7 @@ Sobrou
         ctx.textBaseline = 'alphabetic';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#17301f';
-        let title = appData.config.nomeBanca || 'Feira Fácil';
+        const title = appData.config.nomeBanca || 'Feira Fácil';
         let tSize = 64;
         ctx.font = `800 ${tSize}px ${CG_FONT}`;
         while (ctx.measureText(title).width > W - 2 * pad && tSize > 30) {
@@ -5684,47 +5850,274 @@ Sobrou
           ctx.font = `500 24px ${CG_FONT}`;
           subLines.forEach((ln, i) => ctx.fillText(ln, cx, y + 20 + 24 + i * 32));
         }
+      }
 
-        // Produtos
+      // Agrupa os itens em seções (Kits Grandes, Kits Pequenos...). Sem nenhuma seção definida, devolve um grupo só, sem título.
+      function groupBySecao(items) {
+        if (!items.some((p) => (p.secao || '').trim())) return [{ nome: '', itens: items }];
+        const map = new Map();
+        items.forEach((p) => {
+          const k = (p.secao || '').trim();
+          if (!map.has(k)) map.set(k, []);
+          map.get(k).push(p);
+        });
+        const out = [];
+        map.forEach((itens, k) => { if (k) out.push({ nome: k, itens }); });
+        if (map.has('')) out.push({ nome: 'Outros', itens: map.get('') });
+        return out;
+      }
+
+      // ---- Imagem larga do catálogo (para enviar no WhatsApp) ----
+      const PNG_W = 1600;
+      const PNG_PAD = 64;
+      const PNG_K = 1.5; // o cabeçalho é desenhado em 900 de largura lógica e ampliado
+
+      function drawSectionHeading(ctx, y, text) {
+        ctx.save();
+        ctx.fillStyle = '#ffc933';
+        cgRoundRect(ctx, PNG_PAD, y + 8, 14, 60, 7);
+        ctx.fill();
+        ctx.fillStyle = '#17301f';
+        ctx.font = `800 56px ${CG_FONT}`;
         ctx.textAlign = 'left';
-        activeItems.forEach((p, idx) => {
-          const r = Math.floor(idx / cols);
-          const c = idx % cols;
-          const x = pad + c * (cardW + gap);
-          const top = headerH + rowH.slice(0, r).reduce((a, b) => a + b, 0);
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(text, PNG_PAD + 36, y + 56);
+        const tw = ctx.measureText(text).width;
+        ctx.strokeStyle = '#c9d6c4';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(PNG_PAD + 36 + tw + 30, y + 40);
+        ctx.lineTo(PNG_W - PNG_PAD, y + 40);
+        ctx.stroke();
+        ctx.restore();
+        return 96;
+      }
 
-          const img = photos[idx];
-          if (img) {
-            drawImageCover(ctx, img, x, top, cardW, photoH, 24);
-          } else {
-            ctx.fillStyle = '#dfead7';
-            cgRoundRect(ctx, x, top, cardW, photoH, 24);
-            ctx.fill();
-            ctx.globalAlpha = 0.6;
-            ctx.font = '110px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = '#17301f';
-            ctx.fillText('🥗', x + cardW / 2, top + photoH / 2 + 6);
-            ctx.globalAlpha = 1;
-            ctx.textBaseline = 'alphabetic';
-            ctx.textAlign = 'left';
+      // Tabela larga: Produto | O que vem | Peso | Valor
+      function paintWideTable(ctx, y0, itens, opt) {
+        const x = PNG_PAD;
+        // A coluna "O que vem" só aparece na seção que tem alguma descrição
+        opt = { ...opt, temDesc: itens.some((p) => (p.descricao || '').trim()) };
+        const tableW = PNG_W - PNG_PAD * 2;
+        const valorW = 260;
+        const pesoW = opt.temPeso ? 210 : 0;
+        const nameW = opt.temDesc ? 420 : tableW - valorW - pesoW;
+        const descW = opt.temDesc ? tableW - nameW - pesoW - valorW : 0;
+        const nameFont = `800 38px ${CG_FONT}`;
+        const descFont = `500 26px ${CG_FONT}`;
+        const nameLH = 42;
+        const descLH = 34;
+        const theadH = 88;
+        const m = opt.mctx;
+        m.font = nameFont;
+        const nameLines = itens.map((p) => wrapCanvasText(m, p.nome, nameW - 56, 2));
+        m.font = descFont;
+        const descLines = itens.map((p) => (opt.temDesc ? wrapCanvasText(m, (p.descricao || '').trim(), descW - 56, 3) : []));
+        const rowH = itens.map((p, i) => Math.max(108, nameLines[i].length * nameLH + 52, descLines[i].length * descLH + 52));
+        const tableH = theadH + rowH.reduce((a, b) => a + b, 0);
+
+        ctx.save();
+        cgRoundRect(ctx, x, y0, tableW, tableH, 28);
+        ctx.clip();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x, y0, tableW, tableH);
+        ctx.fillStyle = '#1b6b3a';
+        ctx.fillRect(x, y0, tableW, theadH);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 36px ${CG_FONT}`;
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
+        ctx.fillText('PRODUTO', x + nameW / 2, y0 + theadH / 2 + 2);
+        if (opt.temDesc) ctx.fillText('O QUE VEM', x + nameW + descW / 2, y0 + theadH / 2 + 2);
+        if (opt.temPeso) ctx.fillText('PESO', x + nameW + descW + pesoW / 2, y0 + theadH / 2 + 2);
+        ctx.fillText('VALOR', x + tableW - valorW / 2, y0 + theadH / 2 + 2);
+
+        let ry = y0 + theadH;
+        itens.forEach((p, i) => {
+          const h = rowH[i];
+          if (i % 2 === 1) {
+            ctx.fillStyle = '#eaf3e2';
+            ctx.fillRect(x, ry, tableW, h);
           }
-
-          drawPriceTag(ctx, x + 18, top + photoH - 28, fmtMoney(p.precoPadrao));
-
-          let ty = top + photoH + 28 + 16 + 30;
+          ctx.textBaseline = 'alphabetic';
           ctx.textAlign = 'left';
           ctx.fillStyle = '#17301f';
           ctx.font = nameFont;
-          nameLines[idx].forEach((ln, i) => ctx.fillText(ln, x + 2, ty + i * nameLH));
-          ty += (nameLines[idx].length - 1) * nameLH;
-          if (descLines[idx].length) {
+          const nb = nameLines[i].length * nameLH;
+          nameLines[i].forEach((ln, k) => ctx.fillText(ln, x + 28, ry + (h - nb) / 2 + 31 + k * nameLH));
+          if (descLines[i].length) {
             ctx.fillStyle = '#566a5c';
             ctx.font = descFont;
-            descLines[idx].forEach((ln, i) => ctx.fillText(ln, x + 2, ty + 8 + 24 + i * descLH));
+            const db = descLines[i].length * descLH;
+            descLines[i].forEach((ln, k) => ctx.fillText(ln, x + nameW + 28, ry + (h - db) / 2 + 25 + k * descLH));
           }
+          ctx.textBaseline = 'middle';
+          if (opt.temPeso) {
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#17301f';
+            ctx.font = `600 34px ${CG_FONT}`;
+            ctx.fillText(fmtPeso(p.pesoMedio), x + nameW + descW + pesoW / 2, ry + h / 2 + 2);
+          }
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#1b6b3a';
+          ctx.font = `800 44px ${CG_FONT}`;
+          ctx.fillText(fmtMoney(p.precoPadrao), x + tableW - 30, ry + h / 2 + 2);
+          ry += h;
         });
+
+        ctx.setLineDash([9, 8]);
+        ctx.lineWidth = 2;
+        const seps = [];
+        let acc = 0;
+        [nameW, descW, pesoW].forEach((w) => {
+          if (w > 0) { acc += w; seps.push(acc); }
+        });
+        seps.forEach((off) => {
+          ctx.strokeStyle = '#c9d6c4';
+          ctx.beginPath();
+          ctx.moveTo(x + off, y0 + theadH);
+          ctx.lineTo(x + off, y0 + tableH);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.beginPath();
+          ctx.moveTo(x + off, y0 + 14);
+          ctx.lineTo(x + off, y0 + theadH - 14);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = '#1b6b3a';
+        ctx.lineWidth = 4;
+        cgRoundRect(ctx, x, y0, tableW, tableH, 28);
+        ctx.stroke();
+        ctx.restore();
+        return tableH;
+      }
+
+      // Grade larga: 4 cartões por linha
+      function paintWideGrid(ctx, y0, itens, opt) {
+        const cols = 4;
+        const gap = 32;
+        const cardW = (PNG_W - PNG_PAD * 2 - gap * (cols - 1)) / cols;
+        const photoH = cardW;
+        const nameFont = `800 34px ${CG_FONT}`;
+        const nameLH = 38;
+        const descFont = `500 21px ${CG_FONT}`;
+        const descLH = 28;
+        const m = opt.mctx;
+        let y = y0;
+        for (let r = 0; r < itens.length; r += cols) {
+          const row = itens.slice(r, r + cols);
+          m.font = nameFont;
+          const nl = row.map((p) => wrapCanvasText(m, p.nome, cardW - 8, 2));
+          m.font = descFont;
+          const dl = row.map((p) => wrapCanvasText(m, (p.descricao || '').trim(), cardW - 8, 4));
+          let rowH = 0;
+          row.forEach((p, i) => {
+            let ch = photoH + 28 + 16 + nl[i].length * nameLH;
+            if ((p.pesoMedio || 0) > 0) ch += 32;
+            if (dl[i].length) ch += 8 + dl[i].length * descLH;
+            rowH = Math.max(rowH, ch);
+          });
+          row.forEach((p, i) => {
+            const x = PNG_PAD + i * (cardW + gap);
+            const img = opt.photos.get(p.id);
+            if (img) {
+              drawImageCover(ctx, img, x, y, cardW, photoH, 24);
+            } else {
+              ctx.fillStyle = '#dfead7';
+              cgRoundRect(ctx, x, y, cardW, photoH, 24);
+              ctx.fill();
+              ctx.save();
+              ctx.globalAlpha = 0.6;
+              ctx.font = '100px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#17301f';
+              ctx.fillText('🥗', x + cardW / 2, y + photoH / 2 + 6);
+              ctx.restore();
+            }
+            drawPriceTag(ctx, x + 18, y + photoH - 28, fmtMoney(p.precoPadrao));
+            let ty = y + photoH + 28 + 16 + 28;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#17301f';
+            ctx.font = nameFont;
+            nl[i].forEach((ln, k) => ctx.fillText(ln, x + 2, ty + k * nameLH));
+            ty += (nl[i].length - 1) * nameLH;
+            if ((p.pesoMedio || 0) > 0) {
+              ctx.fillStyle = '#1b6b3a';
+              ctx.font = `700 22px ${CG_FONT}`;
+              ctx.fillText(fmtPeso(p.pesoMedio), x + 2, ty + 32);
+              ty += 32;
+            }
+            if (dl[i].length) {
+              ctx.fillStyle = '#566a5c';
+              ctx.font = descFont;
+              dl[i].forEach((ln, k) => ctx.fillText(ln, x + 2, ty + 8 + 22 + k * descLH));
+            }
+          });
+          y += rowH + 44;
+        }
+        return y - y0;
+      }
+
+      // Desenha todas as seções a partir de y0 e devolve a altura usada
+      function paintMenuBody(ctx, y0, groups, mode, opt) {
+        let y = y0;
+        groups.forEach((g, gi) => {
+          if (g.nome) y += drawSectionHeading(ctx, y, g.nome);
+          if (mode === 'list') y += paintWideTable(ctx, y, g.itens, opt) + 40;
+          else y += paintWideGrid(ctx, y, g.itens, opt);
+          if (gi < groups.length - 1) y += 20;
+        });
+        return y - y0;
+      }
+
+      $('btnExportMenuPng').addEventListener('click', async () => {
+        const activeItems = appData.catalogo.filter((p) => p.ativoNoCardapio !== false);
+        if (activeItems.length === 0) {
+          showToast('Nenhum item ativo no cardápio.');
+          return;
+        }
+        const mode = appData.config.menuLayout === 'list' ? 'list' : 'grid';
+        const logoImg = await loadImg(appData.config.logo);
+        const photos = new Map();
+        if (mode === 'grid') {
+          const imgs = await Promise.all(activeItems.map((p) => loadImg(p.foto)));
+          activeItems.forEach((p, i) => { if (imgs[i]) photos.set(p.id, imgs[i]); });
+        }
+        const mctx = document.createElement('canvas').getContext('2d');
+        const opt = {
+          mctx,
+          photos,
+          temPeso: activeItems.some((p) => (p.pesoMedio || 0) > 0),
+          temDesc: activeItems.some((p) => (p.descricao || '').trim())
+        };
+        const groups = groupBySecao(activeItems);
+        const Wl = PNG_W / PNG_K;
+        const hd = menuHeaderLayout(mctx, Wl);
+        const headerH = Math.round(hd.headerH * PNG_K);
+
+        // 1ª passada só mede a altura; 2ª desenha de verdade
+        const probe = document.createElement('canvas');
+        probe.width = 1;
+        probe.height = 1;
+        const bodyH = paintMenuBody(probe.getContext('2d'), 0, groups, mode, opt);
+        const H = Math.ceil(headerH + 10 + bodyH + PNG_PAD);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = PNG_W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fbfcf6';
+        ctx.fillRect(0, 0, PNG_W, H);
+        ctx.save();
+        ctx.scale(PNG_K, PNG_K);
+        drawMenuHeader(ctx, Wl, 40, logoImg, hd);
+        ctx.restore();
+        paintMenuBody(ctx, headerH + 10, groups, mode, opt);
 
         await deliverCanvasPng(canvas, `cardapio-${todayISO()}.png`, 'Imagem do cardápio salva!');
       });
