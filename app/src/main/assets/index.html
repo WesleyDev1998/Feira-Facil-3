@@ -484,8 +484,8 @@
     }
 
     .dragging-item {
-      position: fixed;
-      z-index: 90;
+      position: fixed !important;
+      z-index: 90 !important;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       border-color: var(--green) !important;
       opacity: 0.96;
@@ -1906,6 +1906,14 @@
           </div>
 
           <div class="switch-row">
+            <span>Permitir mudar a ordem dos produtos<br/><small style="font-weight:600;color:var(--text-muted);">Desligado: somem o ☰ e as setas, e a ordem fica travada (evita mexer sem querer ao rolar)</small></span>
+            <label class="switch">
+              <input type="checkbox" id="toggleCatReorder" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
             <span>Permitir mudar a ordem também na aba Feira<br/><small style="font-weight:600;color:var(--text-muted);">Desligado: a ordem só muda aqui no Catálogo</small></span>
             <label class="switch">
               <input type="checkbox" id="toggleFeiraReorder" />
@@ -1922,7 +1930,7 @@
           </div>
 
           <div class="row-between" style="margin: 10px 2px 6px;">
-            <span style="font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Catálogo (Arraste ☰ ou use ↑ ↓)</span>
+            <span style="font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;" id="catListTitle">Catálogo</span>
             <span style="font-size:12px;color:var(--text-muted);font-weight:700;" id="catCountLabel">0 itens</span>
           </div>
           <div class="cat-list-wrap" id="catList"></div>
@@ -2581,6 +2589,7 @@
             rodape,
             hideZeroResumo: rc.hideZeroResumo !== false,
             reordenarNaFeira: rc.reordenarNaFeira === true,
+            reordenarNoCatalogo: rc.reordenarNoCatalogo === true,
             templates
           },
           catalogo,
@@ -2834,6 +2843,7 @@ Sobrou
           menuLayout: 'grid',
           hideZeroResumo: true,
           reordenarNaFeira: false,
+          reordenarNoCatalogo: false,
           paleta: 'verde',
           estilo: 'feira',
           festivo: 'none',
@@ -4932,6 +4942,9 @@ Sobrou
           : '🥬';
         $('catCountLabel').textContent = `${appData.catalogo.length} itens`;
         $('toggleFeiraReorder').checked = appData.config.reordenarNaFeira === true;
+        const podeOrdenar = appData.config.reordenarNoCatalogo === true;
+        $('toggleCatReorder').checked = podeOrdenar;
+        $('catListTitle').textContent = podeOrdenar ? 'Catálogo (Arraste ☰ ou use ↑ ↓)' : 'Catálogo (ordem travada)';
         $('toggleSugestoes').checked = appData.config.sugestoesQtd !== false;
         renderNewCatSecao();
         renderAparencia();
@@ -4939,11 +4952,11 @@ Sobrou
 
         $('catList').innerHTML = appData.catalogo.map((p, idx) => `
           <div class="cat-row" data-item-id="${p.id}">
-            <div class="drag-handle" title="Arraste para reordenar">☰</div>
+            ${podeOrdenar ? `<div class="drag-handle" title="Arraste para reordenar">☰</div>
             <div class="move-arrows">
               <button class="move-btn" data-move-cat="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
               <button class="move-btn" data-move-cat="${idx}" data-dir="1" ${idx === appData.catalogo.length - 1 ? 'disabled' : ''}>↓</button>
-            </div>
+            </div>` : ''}
             <div class="photo-picker" data-pick-photo="${p.id}">
               ${p.foto ? `<img src="${p.foto}" alt="" />` : '<span style="font-size:18px;">🥗</span>'}
               <span class="cam-tag">📷</span>
@@ -4974,6 +4987,13 @@ Sobrou
         persist();
         renderFeira();
         showToast(e.target.checked ? 'Sugestões rápidas ligadas.' : 'Sugestões rápidas desligadas.');
+      });
+
+      $('toggleCatReorder').addEventListener('change', (e) => {
+        appData.config.reordenarNoCatalogo = e.target.checked;
+        persist();
+        renderCatalogo();
+        showToast(e.target.checked ? 'Ordem liberada: use o ☰ ou as setas.' : 'Ordem travada.');
       });
 
       $('toggleFeiraReorder').addEventListener('change', (e) => {
